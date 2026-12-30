@@ -1,0 +1,685 @@
+{
+  "schema_version": 2,
+  "updated_at": "2026-12-31T03:20:51+08:00",
+  "timezone": "Asia/Manila",
+  "stats": {
+    "total_items": 10,
+    "total_variants": 26,
+    "biggest_drop_pct": -10.9,
+    "biggest_drop_php": 3800,
+    "last_checked": "2026-12-31T03:20:51+08:00"
+  },
+  "categories": [
+    "Smartphones",
+    "Power Banks",
+    "Audio & Earbuds",
+    "Home & Appliances"
+  ],
+  "platforms": [
+    "shopee",
+    "lazada",
+    "tiktok"
+  ],
+  "shards": [
+    {
+      "id": "smartphones",
+      "category": "Smartphones",
+      "file": "data/shards/smartphones.json",
+      "item_count": 2,
+      "variant_count": 7
+    },
+    {
+      "id": "power-banks",
+      "category": "Power Banks",
+      "file": "data/shards/power-banks.json",
+      "item_count": 3,
+      "variant_count": 7
+    },
+    {
+      "id": "audio-earbuds",
+      "category": "Audio & Earbuds",
+      "file": "data/shards/audio-earbuds.json",
+      "item_count": 3,
+      "variant_count": 7
+    },
+    {
+      "id": "home-appliances",
+      "category": "Home & Appliances",
+      "file": "data/shards/home-appliances.json",
+      "item_count": 2,
+      "variant_count": 5
+    }
+  ],
+  "summary_items": [
+    {
+      "id": "lazada-philips-qi2",
+      "group_id": "philips-qi2-10000",
+      "name": "Philips 10000mAh 15W Qi2 Magnetic Wireless Powerbank",
+      "brand": "Philips",
+      "category": "Power Banks",
+      "store_badge": "LazMall",
+      "data_origin": "live",
+      "is_sample": false,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:18:43+08:00",
+      "image": "images/products/lazada-philips-qi2.jpg",
+      "proof_image": "proofs/lazada-philips-qi2.png",
+      "shard_file": "data/shards/power-banks.json",
+      "variant_count": 1,
+      "best_checkout_price": 2743.02,
+      "best_tag_price": 4599,
+      "best_usual_price": 2743.02,
+      "best_low_90d": 2743.02,
+      "best_platform": "lazada",
+      "cheapest_platform": "lazada",
+      "vs_usual_pct": 0,
+      "savings_php": 0,
+      "verdict": "LEGIT ALL-TIME LOW",
+      "deal_score": 78,
+      "voucher_note": "Promotions: 20% OFF",
+      "how_to_get": "Verified on LazMall — Promotions: 20% OFF. Check cropped screenshot proof before checkout.",
+      "affiliate_url": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Philips%2010000mAh%2015W%20Qi2%20Magnetic%20Wireless%20Powerbank",
+        "lazada": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+        "tiktok": "https://shop.tiktok.com/ph/k/philips-magnetic-wireless-powerbank"
+      },
+      "platforms": {
+        "shopee": {
+          "checkout_price": null,
+          "tag_price": null,
+          "usual_price": null,
+          "url": "https://shopee.ph/search?keyword=Philips%2010000mAh%2015W%20Qi2%20Magnetic%20Wireless%20Powerbank",
+          "affiliate_url": "https://shopee.ph/search?keyword=Philips%2010000mAh%2015W%20Qi2%20Magnetic%20Wireless%20Powerbank",
+          "status": "COMPARE",
+          "is_cheapest": false
+        },
+        "lazada": {
+          "checkout_price": 2743.02,
+          "tag_price": 4599,
+          "usual_price": 2743.02,
+          "url": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+          "affiliate_url": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "tiktok": {
+          "checkout_price": null,
+          "tag_price": null,
+          "usual_price": null,
+          "url": "https://shop.tiktok.com/ph/k/philips-magnetic-wireless-powerbank",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/philips-magnetic-wireless-powerbank",
+          "status": "COMPARE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "lazada-denon-earbuds",
+      "group_id": "denon-ah-c840ncw",
+      "name": "Denon AH-C840NCW True Wireless ANC Earbuds",
+      "brand": "Denon",
+      "category": "Audio & Earbuds",
+      "store_badge": "LazMall",
+      "data_origin": "live",
+      "is_sample": false,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:19:26+08:00",
+      "image": "images/products/lazada-denon-earbuds.jpg",
+      "proof_image": "proofs/lazada-denon-earbuds.png",
+      "shard_file": "data/shards/audio-earbuds.json",
+      "variant_count": 1,
+      "best_checkout_price": 8320.2,
+      "best_tag_price": 10490,
+      "best_usual_price": 8320.2,
+      "best_low_90d": 8320.2,
+      "best_platform": "lazada",
+      "cheapest_platform": "lazada",
+      "vs_usual_pct": 0,
+      "savings_php": 0,
+      "verdict": "FAIR PRICE",
+      "deal_score": 65,
+      "voucher_note": "Verified live checkout (21% below tag)",
+      "how_to_get": "Verified live on LazMall via TipidTracker Playwright check (no extra voucher code required).",
+      "affiliate_url": "https://www.lazada.com.ph/products/denon-ah-c840ncw-true-wireless-earbuds-with-adaptive-active-noise-cancelling-12mm-drivers-bluetooth-53-le-audio-auracast-multipoint-35hr-battery-wireless-charging-ipx4-sweatproof-earphones-with-mic-ahc840ncw-white-i5068766225-s29819730675.html",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Denon%20AH-C840NCW%20Earbuds",
+        "lazada": "https://www.lazada.com.ph/products/denon-ah-c840ncw-true-wireless-earbuds-with-adaptive-active-noise-cancelling-12mm-drivers-bluetooth-53-le-audio-auracast-multipoint-35hr-battery-wireless-charging-ipx4-sweatproof-earphones-with-mic-ahc840ncw-white-i5068766225-s29819730675.html",
+        "tiktok": "https://shop.tiktok.com/ph/k/denon-earbuds"
+      },
+      "platforms": {
+        "shopee": {
+          "checkout_price": null,
+          "tag_price": null,
+          "usual_price": null,
+          "url": "https://shopee.ph/search?keyword=Denon%20AH-C840NCW%20Earbuds",
+          "affiliate_url": "https://shopee.ph/search?keyword=Denon%20AH-C840NCW%20Earbuds",
+          "status": "COMPARE",
+          "is_cheapest": false
+        },
+        "lazada": {
+          "checkout_price": 8320.2,
+          "tag_price": 10490,
+          "usual_price": 8320.2,
+          "url": "https://www.lazada.com.ph/products/denon-ah-c840ncw-true-wireless-earbuds-with-adaptive-active-noise-cancelling-12mm-drivers-bluetooth-53-le-audio-auracast-multipoint-35hr-battery-wireless-charging-ipx4-sweatproof-earphones-with-mic-ahc840ncw-white-i5068766225-s29819730675.html",
+          "affiliate_url": "https://www.lazada.com.ph/products/denon-ah-c840ncw-true-wireless-earbuds-with-adaptive-active-noise-cancelling-12mm-drivers-bluetooth-53-le-audio-auracast-multipoint-35hr-battery-wireless-charging-ipx4-sweatproof-earphones-with-mic-ahc840ncw-white-i5068766225-s29819730675.html",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "tiktok": {
+          "checkout_price": null,
+          "tag_price": null,
+          "usual_price": null,
+          "url": "https://shop.tiktok.com/ph/k/denon-earbuds",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/denon-earbuds",
+          "status": "COMPARE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "sample-apple-iphone-17",
+      "group_id": "apple-iphone-17",
+      "name": "Apple iPhone 17 (256GB / 512GB) Official PH Warranty",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "store_badge": "LazMall",
+      "data_origin": "sample",
+      "is_sample": true,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:20:51+08:00",
+      "image": "images/products/sample-apple-iphone-17.jpg",
+      "proof_image": null,
+      "shard_file": "data/shards/smartphones.json",
+      "variant_count": 4,
+      "best_checkout_price": 59490,
+      "best_tag_price": 69990,
+      "best_usual_price": 60990,
+      "best_low_90d": 55290,
+      "best_platform": "lazada",
+      "cheapest_platform": "lazada",
+      "vs_usual_pct": -2.5,
+      "savings_php": 1500,
+      "verdict": "FAIR PRICE",
+      "deal_score": 65,
+      "voucher_note": "Direct LazMall checkout — no voucher needed",
+      "how_to_get": "Buy direct on Apple Flagship Store LazMall at ₱59,490 (beats Shopee ₱62,991 after APPLDEC voucher).",
+      "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Apple+iPhone+17+256GB+Apple+Flagship+Store",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Apple%20iPhone%2017%20256GB%20Apple%20Flagship%20Store",
+        "lazada": "https://www.lazada.com.ph/catalog/?q=Apple+iPhone+17+256GB+Apple+Flagship+Store",
+        "tiktok": "https://shop.tiktok.com/ph/k/apple-iphone-17"
+      },
+      "platforms": {
+        "lazada": {
+          "checkout_price": 59490,
+          "tag_price": 69990,
+          "usual_price": 60990,
+          "url": "https://www.lazada.com.ph/catalog/?q=Apple+iPhone+17+256GB+Apple+Flagship+Store",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Apple+iPhone+17+256GB+Apple+Flagship+Store",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "shopee": {
+          "checkout_price": 62991,
+          "tag_price": 69990,
+          "usual_price": 64490,
+          "url": "https://shopee.ph/search?keyword=Apple%20iPhone%2017%20256GB%20Apple%20Flagship%20Store",
+          "affiliate_url": "https://shopee.ph/search?keyword=Apple%20iPhone%2017%20256GB%20Apple%20Flagship%20Store",
+          "status": "LIVE",
+          "is_cheapest": false
+        },
+        "tiktok": {
+          "checkout_price": 63990,
+          "tag_price": 69990,
+          "usual_price": 64990,
+          "url": "https://shop.tiktok.com/ph/k/apple-iphone-17",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/apple-iphone-17",
+          "status": "LIVE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "sample-apple-iphone-16",
+      "group_id": "apple-iphone-16",
+      "name": "Apple iPhone 16 (128GB) Official PH Warranty",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "store_badge": "LazMall",
+      "data_origin": "sample",
+      "is_sample": true,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:20:51+08:00",
+      "image": "images/products/sample-apple-iphone-16.jpg",
+      "proof_image": null,
+      "shard_file": "data/shards/smartphones.json",
+      "variant_count": 3,
+      "best_checkout_price": 52890,
+      "best_tag_price": 62990,
+      "best_usual_price": 56690,
+      "best_low_90d": 47290,
+      "best_platform": "lazada",
+      "cheapest_platform": "lazada",
+      "vs_usual_pct": -6.7,
+      "savings_php": 3800,
+      "verdict": "GOOD DROP",
+      "deal_score": 82,
+      "voucher_note": "₱3,800 below usual on LazMall direct",
+      "how_to_get": "Order direct on Apple Flagship Store LazMall (₱52,890) — stack LazFlash + bank card promo for extra savings.",
+      "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Apple+iPhone+16+128GB+Apple+Flagship+Store",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Apple%20iPhone%2016%20128GB%20Apple%20Flagship%20Store",
+        "lazada": "https://www.lazada.com.ph/catalog/?q=Apple+iPhone+16+128GB+Apple+Flagship+Store",
+        "tiktok": "https://shop.tiktok.com/ph/k/apple-iphone-16"
+      },
+      "platforms": {
+        "lazada": {
+          "checkout_price": 52890,
+          "tag_price": 62990,
+          "usual_price": 56690,
+          "url": "https://www.lazada.com.ph/catalog/?q=Apple+iPhone+16+128GB+Apple+Flagship+Store",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Apple+iPhone+16+128GB+Apple+Flagship+Store",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "shopee": {
+          "checkout_price": 56691,
+          "tag_price": 62990,
+          "usual_price": 58990,
+          "url": "https://shopee.ph/search?keyword=Apple%20iPhone%2016%20128GB%20Apple%20Flagship%20Store",
+          "affiliate_url": "https://shopee.ph/search?keyword=Apple%20iPhone%2016%20128GB%20Apple%20Flagship%20Store",
+          "status": "LIVE",
+          "is_cheapest": false
+        },
+        "tiktok": {
+          "checkout_price": 57490,
+          "tag_price": 62990,
+          "usual_price": 58990,
+          "url": "https://shop.tiktok.com/ph/k/apple-iphone-16",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/apple-iphone-16",
+          "status": "LIVE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "sample-anker-maggo-2-pro",
+      "group_id": "anker-maggo-power-bank-2-pro",
+      "name": "Anker MagGo Power Bank 2 Pro 10000mAh MagSafe 45W w/ Smart Display",
+      "brand": "Anker",
+      "category": "Power Banks",
+      "store_badge": "LazMall",
+      "data_origin": "sample",
+      "is_sample": true,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:20:51+08:00",
+      "image": "images/products/sample-anker-maggo-2-pro.jpg",
+      "proof_image": null,
+      "shard_file": "data/shards/power-banks.json",
+      "variant_count": 3,
+      "best_checkout_price": 5099.6,
+      "best_tag_price": 6995,
+      "best_usual_price": 5595,
+      "best_low_90d": 5062.51,
+      "best_platform": "lazada",
+      "cheapest_platform": "lazada",
+      "vs_usual_pct": -8.9,
+      "savings_php": 495.4,
+      "verdict": "GOOD DROP",
+      "deal_score": 86,
+      "voucher_note": "12% OFF store voucher (capped ₱1,000, min ₱2,000)",
+      "how_to_get": "Claim Anker Global 12% OFF store voucher (capped at ₱1,000, min spend ₱2,000) to drop ₱5,795 -> ₱5,099.60 at checkout.",
+      "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Anker%20MagGo%20Power%20Bank%202%20Pro%2010000mAh",
+        "lazada": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+        "tiktok": "https://shop.tiktok.com/ph/k/anker-maggo-powerbank"
+      },
+      "platforms": {
+        "lazada": {
+          "checkout_price": 5099.6,
+          "tag_price": 6995,
+          "usual_price": 5595,
+          "url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "shopee": {
+          "checkout_price": 5395,
+          "tag_price": 6995,
+          "usual_price": 5695,
+          "url": "https://shopee.ph/search?keyword=Anker%20MagGo%20Power%20Bank%202%20Pro%2010000mAh",
+          "affiliate_url": "https://shopee.ph/search?keyword=Anker%20MagGo%20Power%20Bank%202%20Pro%2010000mAh",
+          "status": "LIVE",
+          "is_cheapest": false
+        },
+        "tiktok": {
+          "checkout_price": 5490,
+          "tag_price": 6995,
+          "usual_price": 5750,
+          "url": "https://shop.tiktok.com/ph/k/anker-maggo-powerbank",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/anker-maggo-powerbank",
+          "status": "LIVE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "sample-baseus-fm11-magnetic",
+      "group_id": "baseus-fm11-10000",
+      "name": "Baseus FM11 22.5W Magnetic Mini Powerbank 10000mAh",
+      "brand": "Baseus",
+      "category": "Power Banks",
+      "store_badge": "Shopee Mall",
+      "data_origin": "sample",
+      "is_sample": true,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:20:51+08:00",
+      "image": "images/products/sample-baseus-fm11-magnetic.jpg",
+      "proof_image": null,
+      "shard_file": "data/shards/power-banks.json",
+      "variant_count": 3,
+      "best_checkout_price": 1777,
+      "best_tag_price": 2990,
+      "best_usual_price": 1995,
+      "best_low_90d": 1777,
+      "best_platform": "shopee",
+      "cheapest_platform": "shopee",
+      "vs_usual_pct": -10.9,
+      "savings_php": 218,
+      "verdict": "LEGIT ALL-TIME LOW",
+      "deal_score": 96,
+      "voucher_note": "Up to ₱215 off Baseus Flagship Store voucher",
+      "how_to_get": "Collect Baseus Flagship Store voucher (up to ₱215 off) + platform free-shipping voucher at Shopee Mall checkout.",
+      "affiliate_url": "https://shopee.ph/search?keyword=Baseus%20FM11%2022.5W%20Magnetic%20Powerbank%2010000mAh",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Baseus%20FM11%2022.5W%20Magnetic%20Powerbank%2010000mAh",
+        "lazada": "https://www.lazada.com.ph/catalog/?q=Baseus+FM11+22.5W+Magnetic+Powerbank+10000mAh",
+        "tiktok": "https://shop.tiktok.com/ph/k/baseus-magnetic-powerbank"
+      },
+      "platforms": {
+        "shopee": {
+          "checkout_price": 1777,
+          "tag_price": 2990,
+          "usual_price": 1995,
+          "url": "https://shopee.ph/search?keyword=Baseus%20FM11%2022.5W%20Magnetic%20Powerbank%2010000mAh",
+          "affiliate_url": "https://shopee.ph/search?keyword=Baseus%20FM11%2022.5W%20Magnetic%20Powerbank%2010000mAh",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "lazada": {
+          "checkout_price": 1827,
+          "tag_price": 2990,
+          "usual_price": 1995,
+          "url": "https://www.lazada.com.ph/catalog/?q=Baseus+FM11+22.5W+Magnetic+Powerbank+10000mAh",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Baseus+FM11+22.5W+Magnetic+Powerbank+10000mAh",
+          "status": "LIVE",
+          "is_cheapest": false
+        },
+        "tiktok": {
+          "checkout_price": 1849,
+          "tag_price": 2990,
+          "usual_price": 1995,
+          "url": "https://shop.tiktok.com/ph/k/baseus-magnetic-powerbank",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/baseus-magnetic-powerbank",
+          "status": "LIVE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "sample-jbl-tour-pro-3",
+      "group_id": "jbl-tour-pro-3",
+      "name": "JBL Tour Pro 3 True Wireless ANC Earbuds w/ Smart Charging Case",
+      "brand": "JBL",
+      "category": "Audio & Earbuds",
+      "store_badge": "LazMall",
+      "data_origin": "sample",
+      "is_sample": true,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:20:51+08:00",
+      "image": "images/products/sample-jbl-tour-pro-3.jpg",
+      "proof_image": null,
+      "shard_file": "data/shards/audio-earbuds.json",
+      "variant_count": 3,
+      "best_checkout_price": 9330.24,
+      "best_tag_price": 16999,
+      "best_usual_price": 9998.75,
+      "best_low_90d": 9330.24,
+      "best_platform": "lazada",
+      "cheapest_platform": "lazada",
+      "vs_usual_pct": -6.7,
+      "savings_php": 668.51,
+      "verdict": "LEGIT ALL-TIME LOW",
+      "deal_score": 88,
+      "voucher_note": "₱280 SoundPint LazMall voucher (min ₱5,500)",
+      "how_to_get": "Claim SoundPint LazMall ₱280 store voucher (min spend ₱5,500) before checkout — drops ₱9,610.24 to ₱9,330.24.",
+      "affiliate_url": "https://www.lazada.com.ph/catalog/?q=JBL+Tour+Pro+3+Earbuds",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=JBL%20Tour%20Pro%203%20Earbuds",
+        "lazada": "https://www.lazada.com.ph/catalog/?q=JBL+Tour+Pro+3+Earbuds",
+        "tiktok": "https://shop.tiktok.com/ph/k/jbl-tour-pro-3"
+      },
+      "platforms": {
+        "lazada": {
+          "checkout_price": 9330.24,
+          "tag_price": 16999,
+          "usual_price": 9998.75,
+          "url": "https://www.lazada.com.ph/catalog/?q=JBL+Tour+Pro+3+Earbuds",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=JBL+Tour+Pro+3+Earbuds",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "shopee": {
+          "checkout_price": 9690,
+          "tag_price": 16999,
+          "usual_price": 10190,
+          "url": "https://shopee.ph/search?keyword=JBL%20Tour%20Pro%203%20Earbuds",
+          "affiliate_url": "https://shopee.ph/search?keyword=JBL%20Tour%20Pro%203%20Earbuds",
+          "status": "LIVE",
+          "is_cheapest": false
+        },
+        "tiktok": {
+          "checkout_price": 9890,
+          "tag_price": 16999,
+          "usual_price": 10250,
+          "url": "https://shop.tiktok.com/ph/k/jbl-tour-pro-3",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/jbl-tour-pro-3",
+          "status": "LIVE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "sample-bose-qc-ultra-ii",
+      "group_id": "bose-qc-ultra-earbuds-ii",
+      "name": "Bose QuietComfort Ultra Earbuds (2nd Gen) Spatial ANC",
+      "brand": "Bose",
+      "category": "Audio & Earbuds",
+      "store_badge": "LazMall",
+      "data_origin": "sample",
+      "is_sample": true,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:20:51+08:00",
+      "image": "images/products/sample-bose-qc-ultra-ii.jpg",
+      "proof_image": null,
+      "shard_file": "data/shards/audio-earbuds.json",
+      "variant_count": 3,
+      "best_checkout_price": 15401.79,
+      "best_tag_price": 23336.05,
+      "best_usual_price": 16390.65,
+      "best_low_90d": 14825.97,
+      "best_platform": "lazada",
+      "cheapest_platform": "lazada",
+      "vs_usual_pct": -6,
+      "savings_php": 988.86,
+      "verdict": "GOOD DROP",
+      "deal_score": 81,
+      "voucher_note": "Auto-applied Bose Global voucher (₱7,934 off tag)",
+      "how_to_get": "Auto-applied Bose Global store voucher saves ₱7,934 off tag price (extra ₱1,010 voucher available for ₱17,168+ min spend).",
+      "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Bose+QuietComfort+Ultra+Earbuds+II",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Bose%20QuietComfort%20Ultra%20Earbuds%20II",
+        "lazada": "https://www.lazada.com.ph/catalog/?q=Bose+QuietComfort+Ultra+Earbuds+II",
+        "tiktok": "https://shop.tiktok.com/ph/k/bose-quietcomfort-ultra"
+      },
+      "platforms": {
+        "lazada": {
+          "checkout_price": 15401.79,
+          "tag_price": 23336.05,
+          "usual_price": 16390.65,
+          "url": "https://www.lazada.com.ph/catalog/?q=Bose+QuietComfort+Ultra+Earbuds+II",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Bose+QuietComfort+Ultra+Earbuds+II",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "shopee": {
+          "checkout_price": 15990,
+          "tag_price": 24990,
+          "usual_price": 16790,
+          "url": "https://shopee.ph/search?keyword=Bose%20QuietComfort%20Ultra%20Earbuds%20II",
+          "affiliate_url": "https://shopee.ph/search?keyword=Bose%20QuietComfort%20Ultra%20Earbuds%20II",
+          "status": "LIVE",
+          "is_cheapest": false
+        },
+        "tiktok": {
+          "checkout_price": 16250,
+          "tag_price": 24990,
+          "usual_price": 16990,
+          "url": "https://shop.tiktok.com/ph/k/bose-quietcomfort-ultra",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/bose-quietcomfort-ultra",
+          "status": "LIVE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "sample-bluetti-elite-100-v2",
+      "group_id": "bluetti-elite-100-v2",
+      "name": "BLUETTI Elite 100 V2 1024Wh Portable Power Station (LiFePO4)",
+      "brand": "BLUETTI",
+      "category": "Home & Appliances",
+      "store_badge": "LazMall",
+      "data_origin": "sample",
+      "is_sample": true,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:20:51+08:00",
+      "image": "images/products/sample-bluetti-elite-100-v2.jpg",
+      "proof_image": null,
+      "shard_file": "data/shards/home-appliances.json",
+      "variant_count": 3,
+      "best_checkout_price": 44649,
+      "best_tag_price": 109999,
+      "best_usual_price": 44649,
+      "best_low_90d": 34999,
+      "best_platform": "lazada",
+      "cheapest_platform": "lazada",
+      "vs_usual_pct": 0,
+      "savings_php": 0,
+      "verdict": "FAKE DISCOUNT",
+      "deal_score": 32,
+      "voucher_note": "Inflated ₱109,999 tag — ₱57k above 90d high!",
+      "how_to_get": "Listed as -59% off ₱109,999, but ₱44,649 (after ₱1,800 store voucher) is its usual price — wait for a drop below ₱38,000.",
+      "affiliate_url": "https://www.lazada.com.ph/catalog/?q=BLUETTI+Elite+100+V2+1024Wh",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=BLUETTI%20Elite%20100%20V2%201024Wh",
+        "lazada": "https://www.lazada.com.ph/catalog/?q=BLUETTI+Elite+100+V2+1024Wh",
+        "tiktok": "https://shop.tiktok.com/ph/k/bluetti-portable-power-station"
+      },
+      "platforms": {
+        "lazada": {
+          "checkout_price": 44649,
+          "tag_price": 109999,
+          "usual_price": 44649,
+          "url": "https://www.lazada.com.ph/catalog/?q=BLUETTI+Elite+100+V2+1024Wh",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=BLUETTI+Elite+100+V2+1024Wh",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "shopee": {
+          "checkout_price": 45990,
+          "tag_price": 109999,
+          "usual_price": 45490,
+          "url": "https://shopee.ph/search?keyword=BLUETTI%20Elite%20100%20V2%201024Wh",
+          "affiliate_url": "https://shopee.ph/search?keyword=BLUETTI%20Elite%20100%20V2%201024Wh",
+          "status": "LIVE",
+          "is_cheapest": false
+        },
+        "tiktok": {
+          "checkout_price": 46490,
+          "tag_price": 109999,
+          "usual_price": 45990,
+          "url": "https://shop.tiktok.com/ph/k/bluetti-portable-power-station",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/bluetti-portable-power-station",
+          "status": "LIVE",
+          "is_cheapest": false
+        }
+      }
+    },
+    {
+      "id": "sample-inkbird-ink-vs05",
+      "group_id": "inkbird-ink-vs05",
+      "name": "INKBIRD INK-VS05 Compact Vacuum Sealer Machine (Dry/Moist)",
+      "brand": "INKBIRD",
+      "category": "Home & Appliances",
+      "store_badge": "TikTok Mall",
+      "data_origin": "sample",
+      "is_sample": true,
+      "status": "LIVE",
+      "last_checked": "2026-12-31T03:20:51+08:00",
+      "image": "images/products/sample-inkbird-ink-vs05.jpg",
+      "proof_image": null,
+      "shard_file": "data/shards/home-appliances.json",
+      "variant_count": 2,
+      "best_checkout_price": 2389,
+      "best_tag_price": 3914.4,
+      "best_usual_price": 2655.36,
+      "best_low_90d": 2319.9,
+      "best_platform": "tiktok",
+      "cheapest_platform": "tiktok",
+      "vs_usual_pct": -10,
+      "savings_php": 266.36,
+      "verdict": "GOOD DROP",
+      "deal_score": 88,
+      "voucher_note": "₱220 TikTok Mall voucher (beats LazMall ₱2,415.90)",
+      "how_to_get": "Claim TikTok Shop ₱220 platform voucher at checkout, or use INKBIRD LazMall ₱200 store voucher for ₱2,415.90.",
+      "affiliate_url": "https://shop.tiktok.com/ph/k/inkbird-vacuum-sealer",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=INKBIRD%20INK-VS05%20Vacuum%20Sealer",
+        "lazada": "https://www.lazada.com.ph/catalog/?q=INKBIRD+INK-VS05+Vacuum+Sealer",
+        "tiktok": "https://shop.tiktok.com/ph/k/inkbird-vacuum-sealer"
+      },
+      "platforms": {
+        "tiktok": {
+          "checkout_price": 2389,
+          "tag_price": 3914.4,
+          "usual_price": 2655.36,
+          "url": "https://shop.tiktok.com/ph/k/inkbird-vacuum-sealer",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/inkbird-vacuum-sealer",
+          "status": "LIVE",
+          "is_cheapest": true
+        },
+        "lazada": {
+          "checkout_price": 2415.9,
+          "tag_price": 3914.4,
+          "usual_price": 2655.36,
+          "url": "https://www.lazada.com.ph/catalog/?q=INKBIRD+INK-VS05+Vacuum+Sealer",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=INKBIRD+INK-VS05+Vacuum+Sealer",
+          "status": "LIVE",
+          "is_cheapest": false
+        },
+        "shopee": {
+          "checkout_price": 2520,
+          "tag_price": 3914.4,
+          "usual_price": 2690,
+          "url": "https://shopee.ph/search?keyword=INKBIRD%20INK-VS05%20Vacuum%20Sealer",
+          "affiliate_url": "https://shopee.ph/search?keyword=INKBIRD%20INK-VS05%20Vacuum%20Sealer",
+          "status": "LIVE",
+          "is_cheapest": false
+        }
+      }
+    }
+  ]
+}
