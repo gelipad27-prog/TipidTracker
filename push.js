@@ -90,6 +90,21 @@ function main() {
 
   console.log(`[push] Pushing to ${REMOTE_NAME}/${branch}...`);
   runGit(['push', '-u', REMOTE_NAME, branch]);
+
+  // Also sync public/ to gh-pages branch for branch-based GitHub Pages deploys
+  try {
+    try {
+      runGit(['branch', '-D', 'gh-pages'], { silent: true });
+    } catch (_) {
+      // ignore if gh-pages does not exist locally
+    }
+    runGit(['subtree', 'split', '--prefix', 'public', '-b', 'gh-pages'], { silent: true });
+    runGit(['push', '-f', REMOTE_NAME, 'gh-pages'], { silent: true });
+    console.log(`[push] Synced public/ -> ${REMOTE_NAME}/gh-pages`);
+  } catch (err) {
+    console.log(`[push] Optional gh-pages sync skipped: ${err.message}`);
+  }
+
   console.log('[push] Done!');
 }
 
