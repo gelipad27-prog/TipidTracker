@@ -37,6 +37,8 @@ const PLATFORM_SELECTORS = {
     'div[class*="price"] span',
   ],
   lazada: [
+    '.pdp-v2-product-price-content-salePrice-amount',
+    '.pdp-v2-product-price-content-salePrice',
     '.pdp-price_type_normal',
     '.pdp-price_size_xl',
     '.pdp-product-price .pdp-price',
