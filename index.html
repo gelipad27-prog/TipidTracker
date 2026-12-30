@@ -330,12 +330,53 @@
 
     .card-footer {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 10px;
       margin-top: auto;
       padding-top: 4px;
     }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .compare-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .compare-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 9px 8px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: filter 0.16s ease, transform 0.16s ease;
+    }
+
+    .compare-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .compare-btn.shopee { background: rgba(238, 77, 45, 0.2); color: #ffb3a1; border-color: rgba(238, 77, 45, 0.45); }
+    .compare-btn.lazada { background: rgba(37, 99, 235, 0.24); color: #bfdbfe; border-color: rgba(37, 99, 235, 0.5); }
+    .compare-btn.tiktok { background: rgba(254, 44, 85, 0.22); color: #fecdd3; border-color: rgba(254, 44, 85, 0.5); }
+    .compare-btn.active-source { box-shadow: 0 0 0 1.5px var(--green) inset; }
 
     .checked-at {
       font-size: 0.76rem;
@@ -736,10 +777,17 @@
           </div>
 
           <div class="card-footer">
-            <div class="checked-at">Checked: ${formatPhDate(item.last_checked)}</div>
-            <a class="deal-btn" href="${escapeHtml(dealUrl)}" target="_blank" rel="noopener noreferrer sponsored">
-              Check Deal ↗
-            </a>
+            <div class="footer-meta">
+              <div class="checked-at">Checked: ${formatPhDate(item.last_checked)}</div>
+              <div class="compare-label">Compare sa 3 apps ↗</div>
+            </div>
+            ${item.compare_links
+              ? `<div class="compare-row">
+                  ${item.compare_links.shopee ? `<a class="compare-btn shopee${platformKey === 'shopee' ? ' active-source' : ''}" href="${escapeHtml(item.compare_links.shopee)}" target="_blank" rel="noopener noreferrer sponsored">Shopee${platformKey === 'shopee' ? ' ✓' : ''}</a>` : ''}
+                  ${item.compare_links.lazada ? `<a class="compare-btn lazada${platformKey === 'lazada' ? ' active-source' : ''}" href="${escapeHtml(item.compare_links.lazada)}" target="_blank" rel="noopener noreferrer sponsored">Lazada${platformKey === 'lazada' ? ' ✓' : ''}</a>` : ''}
+                  ${item.compare_links.tiktok ? `<a class="compare-btn tiktok${platformKey === 'tiktok' ? ' active-source' : ''}" href="${escapeHtml(item.compare_links.tiktok)}" target="_blank" rel="noopener noreferrer sponsored">TikTok${platformKey === 'tiktok' ? ' ✓' : ''}</a>` : ''}
+                </div>`
+              : `<a class="deal-btn" href="${escapeHtml(dealUrl)}" target="_blank" rel="noopener noreferrer sponsored">Check Deal ↗</a>`}
           </div>
         `;
 

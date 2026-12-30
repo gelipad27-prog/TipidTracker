@@ -27,7 +27,13 @@
           "timestamp": "2026-12-31T01:04:20+08:00",
           "price": 2743.02
         }
-      ]
+      ],
+      "group_id": "philips-qi2-10000",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Philips%2010000mAh%2015W%20Qi2%20Magnetic%20Wireless%20Powerbank",
+        "lazada": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+        "tiktok": "https://shop.tiktok.com/ph/k/philips-magnetic-wireless-powerbank"
+      }
     },
     {
       "id": "lazada-denon-earbuds",
@@ -54,7 +60,13 @@
           "timestamp": "2026-12-31T01:04:48+08:00",
           "price": 8320.2
         }
-      ]
+      ],
+      "group_id": "denon-ah-c840ncw",
+      "compare_links": {
+        "shopee": "https://shopee.ph/search?keyword=Denon%20AH-C840NCW%20Earbuds",
+        "lazada": "https://www.lazada.com.ph/products/denon-ah-c840ncw-true-wireless-earbuds-with-adaptive-active-noise-cancelling-12mm-drivers-bluetooth-53-le-audio-auracast-multipoint-35hr-battery-wireless-charging-ipx4-sweatproof-earphones-with-mic-ahc840ncw-white-i5068766225-s29819730675.html",
+        "tiktok": "https://shop.tiktok.com/ph/k/denon-earbuds"
+      }
     }
   ]
 }
