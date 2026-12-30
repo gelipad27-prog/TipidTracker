@@ -1,0 +1,5340 @@
+{
+  "shard_id": "power-banks",
+  "category": "Power Banks",
+  "updated_at": "2026-12-31T03:20:51+08:00",
+  "items": [
+    {
+      "id": "lazada-philips-qi2",
+      "group_id": "philips-qi2-10000",
+      "name": "Philips 10000mAh 15W Qi2 Magnetic Wireless Powerbank",
+      "brand": "Philips",
+      "category": "Power Banks",
+      "is_sample": false,
+      "data_origin": "live",
+      "image": "images/products/lazada-philips-qi2.jpg",
+      "proof_image": "proofs/lazada-philips-qi2.png",
+      "proof_caption": "Live cropped Playwright screenshot verified on 2026-12-31T03:18:43+08:00",
+      "variants": [
+        {
+          "variant_id": "lazada-philips-qi2-default",
+          "label": "Standard Edition — LazMall",
+          "color": null,
+          "storage": null,
+          "size": null,
+          "platform": "lazada",
+          "store_badge": "LazMall",
+          "checkout_price": 2743.02,
+          "tag_price": 4599,
+          "usual_price": 2743.02,
+          "low_90d": 2743.02,
+          "high_90d": 2743.02,
+          "vs_usual_pct": 0,
+          "verdict": "LEGIT ALL-TIME LOW",
+          "voucher_note": "Promotions: 20% OFF",
+          "how_to_get": "Verified on LazMall — Promotions: 20% OFF. Check cropped screenshot proof before checkout.",
+          "status": "LIVE",
+          "last_checked": "2026-12-31T03:18:43+08:00",
+          "url": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+          "affiliate_url": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+          "is_cheapest": true,
+          "history": [
+            {
+              "date": "2026-12-31",
+              "price": 2743.02,
+              "tag_price": 4599,
+              "checkout_price": 2743.02,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-31",
+              "price": 2743.02,
+              "tag_price": 4599,
+              "checkout_price": 2743.02,
+              "sale_event": "1.1 Sale Eve"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 2743.02,
+              "tag_price": 4599,
+              "checkout_price": 2743.02,
+              "sale_event": "1.1 Sale Eve"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 2743.02,
+              "tag_price": 4599,
+              "checkout_price": 2743.02,
+              "sale_event": "1.1 Sale Eve"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 2743.02,
+              "tag_price": 4599,
+              "checkout_price": 2743.02,
+              "sale_event": "1.1 Sale Eve"
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-31",
+          "price": 2743.02,
+          "tag_price": 4599,
+          "checkout_price": 2743.02,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-31",
+          "price": 2743.02,
+          "tag_price": 4599,
+          "checkout_price": 2743.02,
+          "sale_event": "1.1 Sale Eve"
+        },
+        {
+          "date": "2026-12-31",
+          "price": 2743.02,
+          "tag_price": 4599,
+          "checkout_price": 2743.02,
+          "sale_event": "1.1 Sale Eve"
+        },
+        {
+          "date": "2026-12-31",
+          "price": 2743.02,
+          "tag_price": 4599,
+          "checkout_price": 2743.02,
+          "sale_event": "1.1 Sale Eve"
+        },
+        {
+          "date": "2026-12-31",
+          "price": 2743.02,
+          "tag_price": 4599,
+          "checkout_price": 2743.02,
+          "sale_event": "1.1 Sale Eve"
+        }
+      ]
+    },
+    {
+      "id": "sample-anker-maggo-2-pro",
+      "group_id": "anker-maggo-power-bank-2-pro",
+      "name": "Anker MagGo Power Bank 2 Pro 10000mAh MagSafe 45W w/ Smart Display",
+      "brand": "Anker",
+      "category": "Power Banks",
+      "is_sample": true,
+      "data_origin": "sample",
+      "image": "images/products/sample-anker-maggo-2-pro.jpg",
+      "proof_image": null,
+      "proof_caption": "Sample PH market baseline — Anker Global 12% OFF voucher checkout breakdown.",
+      "variants": [
+        {
+          "variant_id": "anker-maggo2-blue-laz",
+          "label": "10000mAh — Polar Night Blue",
+          "color": "Polar Night Blue",
+          "storage": null,
+          "size": "10000mAh",
+          "platform": "lazada",
+          "store_badge": "LazMall",
+          "checkout_price": 5099.6,
+          "tag_price": 6995,
+          "usual_price": 5595,
+          "low_90d": 5062.51,
+          "high_90d": 5995,
+          "vs_usual_pct": -8.9,
+          "verdict": "GOOD DROP",
+          "voucher_note": "12% OFF store voucher (capped ₱1,000, min ₱2,000)",
+          "how_to_get": "Claim Anker Global 12% OFF store voucher (capped at ₱1,000, min spend ₱2,000) to drop ₱5,795 -> ₱5,099.60 at checkout.",
+          "status": "LIVE",
+          "last_checked": "2026-12-31T03:20:51+08:00",
+          "url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+          "is_cheapest": true,
+          "history": [
+            {
+              "date": "2026-10-03",
+              "price": 5628.41,
+              "tag_price": 6995,
+              "checkout_price": 5628.41,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-04",
+              "price": 5613.68,
+              "tag_price": 6995,
+              "checkout_price": 5613.68,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-05",
+              "price": 5595.49,
+              "tag_price": 6995,
+              "checkout_price": 5595.49,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-06",
+              "price": 5575.57,
+              "tag_price": 6995,
+              "checkout_price": 5575.57,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-07",
+              "price": 5555.75,
+              "tag_price": 6995,
+              "checkout_price": 5555.75,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-08",
+              "price": 5537.91,
+              "tag_price": 6995,
+              "checkout_price": 5537.91,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-09",
+              "price": 5523.78,
+              "tag_price": 6995,
+              "checkout_price": 5523.78,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-10",
+              "price": 5302.13,
+              "tag_price": 6995,
+              "checkout_price": 5302.13,
+              "sale_event": "10.10 Mega Sale"
+            },
+            {
+              "date": "2026-10-11",
+              "price": 5512.14,
+              "tag_price": 6995,
+              "checkout_price": 5512.14,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-12",
+              "price": 5516.37,
+              "tag_price": 6995,
+              "checkout_price": 5516.37,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-13",
+              "price": 5527.62,
+              "tag_price": 6995,
+              "checkout_price": 5527.62,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-14",
+              "price": 5545.5,
+              "tag_price": 6995,
+              "checkout_price": 5545.5,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-15",
+              "price": 5408.63,
+              "tag_price": 6995,
+              "checkout_price": 5408.63,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-16",
+              "price": 5597.07,
+              "tag_price": 6995,
+              "checkout_price": 5597.07,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-17",
+              "price": 5627.73,
+              "tag_price": 6995,
+              "checkout_price": 5627.73,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-18",
+              "price": 5659.16,
+              "tag_price": 6995,
+              "checkout_price": 5659.16,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-19",
+              "price": 5689.33,
+              "tag_price": 6995,
+              "checkout_price": 5689.33,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-20",
+              "price": 5716.29,
+              "tag_price": 6995,
+              "checkout_price": 5716.29,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-21",
+              "price": 5738.25,
+              "tag_price": 6995,
+              "checkout_price": 5738.25,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-22",
+              "price": 5995,
+              "tag_price": 6995,
+              "checkout_price": 5995,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-23",
+              "price": 5761.8,
+              "tag_price": 6995,
+              "checkout_price": 5761.8,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-24",
+              "price": 5761.8,
+              "tag_price": 6995,
+              "checkout_price": 5761.8,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-25",
+              "price": 5753.75,
+              "tag_price": 6995,
+              "checkout_price": 5753.75,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-26",
+              "price": 5738.17,
+              "tag_price": 6995,
+              "checkout_price": 5738.17,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-27",
+              "price": 5716.09,
+              "tag_price": 6995,
+              "checkout_price": 5716.09,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-28",
+              "price": 5688.95,
+              "tag_price": 6995,
+              "checkout_price": 5688.95,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-29",
+              "price": 5658.5,
+              "tag_price": 6995,
+              "checkout_price": 5658.5,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-30",
+              "price": 5408.63,
+              "tag_price": 6995,
+              "checkout_price": 5408.63,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-31",
+              "price": 5595.64,
+              "tag_price": 6995,
+              "checkout_price": 5595.64,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-01",
+              "price": 5567.16,
+              "tag_price": 6995,
+              "checkout_price": 5567.16,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-02",
+              "price": 5543.02,
+              "tag_price": 6995,
+              "checkout_price": 5543.02,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-03",
+              "price": 5524.57,
+              "tag_price": 6995,
+              "checkout_price": 5524.57,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-04",
+              "price": 5512.76,
+              "tag_price": 6995,
+              "checkout_price": 5512.76,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-05",
+              "price": 5508.02,
+              "tag_price": 6995,
+              "checkout_price": 5508.02,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-06",
+              "price": 5510.25,
+              "tag_price": 6995,
+              "checkout_price": 5510.25,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-07",
+              "price": 5518.86,
+              "tag_price": 6995,
+              "checkout_price": 5518.86,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-08",
+              "price": 5995,
+              "tag_price": 6995,
+              "checkout_price": 5995,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-09",
+              "price": 5550.53,
+              "tag_price": 6995,
+              "checkout_price": 5550.53,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-10",
+              "price": 5570.42,
+              "tag_price": 6995,
+              "checkout_price": 5570.42,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-11",
+              "price": 5142.38,
+              "tag_price": 6995,
+              "checkout_price": 5142.38,
+              "sale_event": "11.11 Mega Sale"
+            },
+            {
+              "date": "2026-11-12",
+              "price": 5609.14,
+              "tag_price": 6995,
+              "checkout_price": 5609.14,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-13",
+              "price": 5624.38,
+              "tag_price": 6995,
+              "checkout_price": 5624.38,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-14",
+              "price": 5634.84,
+              "tag_price": 6995,
+              "checkout_price": 5634.84,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-15",
+              "price": 5408.63,
+              "tag_price": 6995,
+              "checkout_price": 5408.63,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-11-16",
+              "price": 5637.56,
+              "tag_price": 6995,
+              "checkout_price": 5637.56,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-17",
+              "price": 5629.1,
+              "tag_price": 6995,
+              "checkout_price": 5629.1,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-18",
+              "price": 5614.47,
+              "tag_price": 6995,
+              "checkout_price": 5614.47,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-19",
+              "price": 5594.56,
+              "tag_price": 6995,
+              "checkout_price": 5594.56,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-20",
+              "price": 5570.71,
+              "tag_price": 6995,
+              "checkout_price": 5570.71,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-21",
+              "price": 5544.58,
+              "tag_price": 6995,
+              "checkout_price": 5544.58,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-22",
+              "price": 5518.05,
+              "tag_price": 6995,
+              "checkout_price": 5518.05,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-23",
+              "price": 5493.08,
+              "tag_price": 6995,
+              "checkout_price": 5493.08,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-24",
+              "price": 5471.56,
+              "tag_price": 6995,
+              "checkout_price": 5471.56,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-25",
+              "price": 5455.18,
+              "tag_price": 6995,
+              "checkout_price": 5455.18,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-26",
+              "price": 5445.3,
+              "tag_price": 6995,
+              "checkout_price": 5445.3,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-27",
+              "price": 5302.13,
+              "tag_price": 6995,
+              "checkout_price": 5302.13,
+              "sale_event": "Black Friday"
+            },
+            {
+              "date": "2026-11-28",
+              "price": 5448.3,
+              "tag_price": 6995,
+              "checkout_price": 5448.3,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-29",
+              "price": 5461.52,
+              "tag_price": 6995,
+              "checkout_price": 5461.52,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-30",
+              "price": 5408.63,
+              "tag_price": 6995,
+              "checkout_price": 5408.63,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-01",
+              "price": 5508.32,
+              "tag_price": 6995,
+              "checkout_price": 5508.32,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-02",
+              "price": 5539.27,
+              "tag_price": 6995,
+              "checkout_price": 5539.27,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-03",
+              "price": 5572.91,
+              "tag_price": 6995,
+              "checkout_price": 5572.91,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-04",
+              "price": 5607.23,
+              "tag_price": 6995,
+              "checkout_price": 5607.23,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-05",
+              "price": 5640.18,
+              "tag_price": 6995,
+              "checkout_price": 5640.18,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-06",
+              "price": 5669.83,
+              "tag_price": 6995,
+              "checkout_price": 5669.83,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-07",
+              "price": 5694.46,
+              "tag_price": 6995,
+              "checkout_price": 5694.46,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-08",
+              "price": 5712.73,
+              "tag_price": 6995,
+              "checkout_price": 5712.73,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-09",
+              "price": 5723.76,
+              "tag_price": 6995,
+              "checkout_price": 5723.76,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-10",
+              "price": 5727.15,
+              "tag_price": 6995,
+              "checkout_price": 5727.15,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-11",
+              "price": 5723.05,
+              "tag_price": 6995,
+              "checkout_price": 5723.05,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-12",
+              "price": 5062.51,
+              "tag_price": 6995,
+              "checkout_price": 5062.51,
+              "sale_event": "12.12 Mega Sale"
+            },
+            {
+              "date": "2026-12-13",
+              "price": 5695.52,
+              "tag_price": 6995,
+              "checkout_price": 5695.52,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-14",
+              "price": 5674.73,
+              "tag_price": 6995,
+              "checkout_price": 5674.73,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-15",
+              "price": 5408.63,
+              "tag_price": 6995,
+              "checkout_price": 5408.63,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-16",
+              "price": 5627.83,
+              "tag_price": 6995,
+              "checkout_price": 5627.83,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-17",
+              "price": 5605.53,
+              "tag_price": 6995,
+              "checkout_price": 5605.53,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-18",
+              "price": 5586.39,
+              "tag_price": 6995,
+              "checkout_price": 5586.39,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-19",
+              "price": 5571.87,
+              "tag_price": 6995,
+              "checkout_price": 5571.87,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-20",
+              "price": 5563.09,
+              "tag_price": 6995,
+              "checkout_price": 5563.09,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-21",
+              "price": 5560.66,
+              "tag_price": 6995,
+              "checkout_price": 5560.66,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-22",
+              "price": 5564.7,
+              "tag_price": 6995,
+              "checkout_price": 5564.7,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-23",
+              "price": 5574.83,
+              "tag_price": 6995,
+              "checkout_price": 5574.83,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-24",
+              "price": 5590.15,
+              "tag_price": 6995,
+              "checkout_price": 5590.15,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-25",
+              "price": 5609.35,
+              "tag_price": 6995,
+              "checkout_price": 5609.35,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-26",
+              "price": 5630.82,
+              "tag_price": 6995,
+              "checkout_price": 5630.82,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-27",
+              "price": 5652.71,
+              "tag_price": 6995,
+              "checkout_price": 5652.71,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-28",
+              "price": 5673.12,
+              "tag_price": 6995,
+              "checkout_price": 5673.12,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-29",
+              "price": 5690.23,
+              "tag_price": 6995,
+              "checkout_price": 5690.23,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-30",
+              "price": 5408.63,
+              "tag_price": 6995,
+              "checkout_price": 5408.63,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 5099.6,
+              "tag_price": 6995,
+              "checkout_price": 5099.6,
+              "sale_event": "1.1 Sale Eve"
+            }
+          ]
+        },
+        {
+          "variant_id": "anker-maggo2-gray-laz",
+          "label": "10000mAh — Phantom Gray",
+          "color": "Phantom Gray",
+          "storage": null,
+          "size": "10000mAh",
+          "platform": "lazada",
+          "store_badge": "LazMall",
+          "checkout_price": 5795,
+          "tag_price": 6995,
+          "usual_price": 5795,
+          "low_90d": 5190,
+          "high_90d": 5995,
+          "vs_usual_pct": 0,
+          "verdict": "FAIR PRICE",
+          "voucher_note": "Direct sticker price — voucher applies to Blue",
+          "how_to_get": "Selling at usual ₱5,795 — pick Polar Night Blue to save ₱695.40 today.",
+          "status": "LIVE",
+          "last_checked": "2026-12-31T03:20:51+08:00",
+          "url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+          "is_cheapest": false,
+          "history": [
+            {
+              "date": "2026-10-03",
+              "price": 5682,
+              "tag_price": 6995,
+              "checkout_price": 5682,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-04",
+              "price": 5679,
+              "tag_price": 6995,
+              "checkout_price": 5679,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-05",
+              "price": 5683,
+              "tag_price": 6995,
+              "checkout_price": 5683,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-06",
+              "price": 5696,
+              "tag_price": 6995,
+              "checkout_price": 5696,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-07",
+              "price": 5715,
+              "tag_price": 6995,
+              "checkout_price": 5715,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-08",
+              "price": 5741,
+              "tag_price": 6995,
+              "checkout_price": 5741,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-09",
+              "price": 5771,
+              "tag_price": 6995,
+              "checkout_price": 5771,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-10",
+              "price": 5462,
+              "tag_price": 6995,
+              "checkout_price": 5462,
+              "sale_event": "10.10 Mega Sale"
+            },
+            {
+              "date": "2026-10-11",
+              "price": 5840,
+              "tag_price": 6995,
+              "checkout_price": 5840,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-12",
+              "price": 5873,
+              "tag_price": 6995,
+              "checkout_price": 5873,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-13",
+              "price": 5904,
+              "tag_price": 6995,
+              "checkout_price": 5904,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-14",
+              "price": 5930,
+              "tag_price": 6995,
+              "checkout_price": 5930,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-15",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-16",
+              "price": 5960,
+              "tag_price": 6995,
+              "checkout_price": 5960,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-17",
+              "price": 5964,
+              "tag_price": 6995,
+              "checkout_price": 5964,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-18",
+              "price": 5959,
+              "tag_price": 6995,
+              "checkout_price": 5959,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-19",
+              "price": 5946,
+              "tag_price": 6995,
+              "checkout_price": 5946,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-20",
+              "price": 5926,
+              "tag_price": 6995,
+              "checkout_price": 5926,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-21",
+              "price": 5901,
+              "tag_price": 6995,
+              "checkout_price": 5901,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-22",
+              "price": 5995,
+              "tag_price": 6995,
+              "checkout_price": 5995,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-23",
+              "price": 5843,
+              "tag_price": 6995,
+              "checkout_price": 5843,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-24",
+              "price": 5814,
+              "tag_price": 6995,
+              "checkout_price": 5814,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-25",
+              "price": 5787,
+              "tag_price": 6995,
+              "checkout_price": 5787,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-26",
+              "price": 5764,
+              "tag_price": 6995,
+              "checkout_price": 5764,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-27",
+              "price": 5747,
+              "tag_price": 6995,
+              "checkout_price": 5747,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-28",
+              "price": 5736,
+              "tag_price": 6995,
+              "checkout_price": 5736,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-29",
+              "price": 5733,
+              "tag_price": 6995,
+              "checkout_price": 5733,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-30",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-31",
+              "price": 5746,
+              "tag_price": 6995,
+              "checkout_price": 5746,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-01",
+              "price": 5761,
+              "tag_price": 6995,
+              "checkout_price": 5761,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-02",
+              "price": 5779,
+              "tag_price": 6995,
+              "checkout_price": 5779,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-03",
+              "price": 5799,
+              "tag_price": 6995,
+              "checkout_price": 5799,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-04",
+              "price": 5820,
+              "tag_price": 6995,
+              "checkout_price": 5820,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-05",
+              "price": 5838,
+              "tag_price": 6995,
+              "checkout_price": 5838,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-06",
+              "price": 5852,
+              "tag_price": 6995,
+              "checkout_price": 5852,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-07",
+              "price": 5861,
+              "tag_price": 6995,
+              "checkout_price": 5861,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-08",
+              "price": 5995,
+              "tag_price": 6995,
+              "checkout_price": 5995,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-09",
+              "price": 5860,
+              "tag_price": 6995,
+              "checkout_price": 5860,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-10",
+              "price": 5848,
+              "tag_price": 6995,
+              "checkout_price": 5848,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-11",
+              "price": 5281,
+              "tag_price": 6995,
+              "checkout_price": 5281,
+              "sale_event": "11.11 Mega Sale"
+            },
+            {
+              "date": "2026-11-12",
+              "price": 5807,
+              "tag_price": 6995,
+              "checkout_price": 5807,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-13",
+              "price": 5779,
+              "tag_price": 6995,
+              "checkout_price": 5779,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-14",
+              "price": 5749,
+              "tag_price": 6995,
+              "checkout_price": 5749,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-15",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-11-16",
+              "price": 5689,
+              "tag_price": 6995,
+              "checkout_price": 5689,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-17",
+              "price": 5663,
+              "tag_price": 6995,
+              "checkout_price": 5663,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-18",
+              "price": 5643,
+              "tag_price": 6995,
+              "checkout_price": 5643,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-19",
+              "price": 5629,
+              "tag_price": 6995,
+              "checkout_price": 5629,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-20",
+              "price": 5624,
+              "tag_price": 6995,
+              "checkout_price": 5624,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-21",
+              "price": 5627,
+              "tag_price": 6995,
+              "checkout_price": 5627,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-22",
+              "price": 5638,
+              "tag_price": 6995,
+              "checkout_price": 5638,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-23",
+              "price": 5656,
+              "tag_price": 6995,
+              "checkout_price": 5656,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-24",
+              "price": 5681,
+              "tag_price": 6995,
+              "checkout_price": 5681,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-25",
+              "price": 5712,
+              "tag_price": 6995,
+              "checkout_price": 5712,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-26",
+              "price": 5745,
+              "tag_price": 6995,
+              "checkout_price": 5745,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-27",
+              "price": 5462,
+              "tag_price": 6995,
+              "checkout_price": 5462,
+              "sale_event": "Black Friday"
+            },
+            {
+              "date": "2026-11-28",
+              "price": 5812,
+              "tag_price": 6995,
+              "checkout_price": 5812,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-29",
+              "price": 5842,
+              "tag_price": 6995,
+              "checkout_price": 5842,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-30",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-01",
+              "price": 5887,
+              "tag_price": 6995,
+              "checkout_price": 5887,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-02",
+              "price": 5899,
+              "tag_price": 6995,
+              "checkout_price": 5899,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-03",
+              "price": 5903,
+              "tag_price": 6995,
+              "checkout_price": 5903,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-04",
+              "price": 5900,
+              "tag_price": 6995,
+              "checkout_price": 5900,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-05",
+              "price": 5890,
+              "tag_price": 6995,
+              "checkout_price": 5890,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-06",
+              "price": 5875,
+              "tag_price": 6995,
+              "checkout_price": 5875,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-07",
+              "price": 5856,
+              "tag_price": 6995,
+              "checkout_price": 5856,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-08",
+              "price": 5834,
+              "tag_price": 6995,
+              "checkout_price": 5834,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-09",
+              "price": 5812,
+              "tag_price": 6995,
+              "checkout_price": 5812,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-10",
+              "price": 5792,
+              "tag_price": 6995,
+              "checkout_price": 5792,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-11",
+              "price": 5775,
+              "tag_price": 6995,
+              "checkout_price": 5775,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-12",
+              "price": 5190,
+              "tag_price": 6995,
+              "checkout_price": 5190,
+              "sale_event": "12.12 Mega Sale"
+            },
+            {
+              "date": "2026-12-13",
+              "price": 5757,
+              "tag_price": 6995,
+              "checkout_price": 5757,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-14",
+              "price": 5758,
+              "tag_price": 6995,
+              "checkout_price": 5758,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-15",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-16",
+              "price": 5780,
+              "tag_price": 6995,
+              "checkout_price": 5780,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-17",
+              "price": 5799,
+              "tag_price": 6995,
+              "checkout_price": 5799,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-18",
+              "price": 5822,
+              "tag_price": 6995,
+              "checkout_price": 5822,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-19",
+              "price": 5847,
+              "tag_price": 6995,
+              "checkout_price": 5847,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-20",
+              "price": 5872,
+              "tag_price": 6995,
+              "checkout_price": 5872,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-21",
+              "price": 5896,
+              "tag_price": 6995,
+              "checkout_price": 5896,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-22",
+              "price": 5916,
+              "tag_price": 6995,
+              "checkout_price": 5916,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-23",
+              "price": 5931,
+              "tag_price": 6995,
+              "checkout_price": 5931,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-24",
+              "price": 5939,
+              "tag_price": 6995,
+              "checkout_price": 5939,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-25",
+              "price": 5939,
+              "tag_price": 6995,
+              "checkout_price": 5939,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-26",
+              "price": 5932,
+              "tag_price": 6995,
+              "checkout_price": 5932,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-27",
+              "price": 5916,
+              "tag_price": 6995,
+              "checkout_price": 5916,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-28",
+              "price": 5893,
+              "tag_price": 6995,
+              "checkout_price": 5893,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-29",
+              "price": 5865,
+              "tag_price": 6995,
+              "checkout_price": 5865,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-30",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 5795,
+              "tag_price": 6995,
+              "checkout_price": 5795,
+              "sale_event": "1.1 Sale Eve"
+            }
+          ]
+        },
+        {
+          "variant_id": "anker-maggo2-burgundy-laz",
+          "label": "10000mAh — Burgundy Red",
+          "color": "Burgundy Red",
+          "storage": null,
+          "size": "10000mAh",
+          "platform": "lazada",
+          "store_badge": "LazMall",
+          "checkout_price": 5795,
+          "tag_price": 6995,
+          "usual_price": 5795,
+          "low_90d": 5190,
+          "high_90d": 5995,
+          "vs_usual_pct": 0,
+          "verdict": "FAIR PRICE",
+          "voucher_note": "Sold out — check Polar Night Blue",
+          "how_to_get": "Colorway currently out of stock on Anker Global LazMall.",
+          "status": "ENDED",
+          "last_checked": "2026-12-31T03:20:51+08:00",
+          "url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Anker+MagGo+Power+Bank+2+Pro+10000mAh",
+          "is_cheapest": false,
+          "history": [
+            {
+              "date": "2026-10-03",
+              "price": 5775,
+              "tag_price": 6995,
+              "checkout_price": 5775,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-04",
+              "price": 5811,
+              "tag_price": 6995,
+              "checkout_price": 5811,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-05",
+              "price": 5846,
+              "tag_price": 6995,
+              "checkout_price": 5846,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-06",
+              "price": 5878,
+              "tag_price": 6995,
+              "checkout_price": 5878,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-07",
+              "price": 5906,
+              "tag_price": 6995,
+              "checkout_price": 5906,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-08",
+              "price": 5927,
+              "tag_price": 6995,
+              "checkout_price": 5927,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-09",
+              "price": 5941,
+              "tag_price": 6995,
+              "checkout_price": 5941,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-10",
+              "price": 5462,
+              "tag_price": 6995,
+              "checkout_price": 5462,
+              "sale_event": "10.10 Mega Sale"
+            },
+            {
+              "date": "2026-10-11",
+              "price": 5945,
+              "tag_price": 6995,
+              "checkout_price": 5945,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-12",
+              "price": 5935,
+              "tag_price": 6995,
+              "checkout_price": 5935,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-13",
+              "price": 5919,
+              "tag_price": 6995,
+              "checkout_price": 5919,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-14",
+              "price": 5897,
+              "tag_price": 6995,
+              "checkout_price": 5897,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-15",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-16",
+              "price": 5846,
+              "tag_price": 6995,
+              "checkout_price": 5846,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-17",
+              "price": 5819,
+              "tag_price": 6995,
+              "checkout_price": 5819,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-18",
+              "price": 5796,
+              "tag_price": 6995,
+              "checkout_price": 5796,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-19",
+              "price": 5776,
+              "tag_price": 6995,
+              "checkout_price": 5776,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-20",
+              "price": 5762,
+              "tag_price": 6995,
+              "checkout_price": 5762,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-21",
+              "price": 5754,
+              "tag_price": 6995,
+              "checkout_price": 5754,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-22",
+              "price": 5995,
+              "tag_price": 6995,
+              "checkout_price": 5995,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-23",
+              "price": 5759,
+              "tag_price": 6995,
+              "checkout_price": 5759,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-24",
+              "price": 5771,
+              "tag_price": 6995,
+              "checkout_price": 5771,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-25",
+              "price": 5788,
+              "tag_price": 6995,
+              "checkout_price": 5788,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-26",
+              "price": 5807,
+              "tag_price": 6995,
+              "checkout_price": 5807,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-27",
+              "price": 5829,
+              "tag_price": 6995,
+              "checkout_price": 5829,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-28",
+              "price": 5850,
+              "tag_price": 6995,
+              "checkout_price": 5850,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-29",
+              "price": 5868,
+              "tag_price": 6995,
+              "checkout_price": 5868,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-30",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-31",
+              "price": 5891,
+              "tag_price": 6995,
+              "checkout_price": 5891,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-01",
+              "price": 5893,
+              "tag_price": 6995,
+              "checkout_price": 5893,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-02",
+              "price": 5888,
+              "tag_price": 6995,
+              "checkout_price": 5888,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-03",
+              "price": 5875,
+              "tag_price": 6995,
+              "checkout_price": 5875,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-04",
+              "price": 5855,
+              "tag_price": 6995,
+              "checkout_price": 5855,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-05",
+              "price": 5830,
+              "tag_price": 6995,
+              "checkout_price": 5830,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-06",
+              "price": 5800,
+              "tag_price": 6995,
+              "checkout_price": 5800,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-07",
+              "price": 5767,
+              "tag_price": 6995,
+              "checkout_price": 5767,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-08",
+              "price": 5995,
+              "tag_price": 6995,
+              "checkout_price": 5995,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-09",
+              "price": 5701,
+              "tag_price": 6995,
+              "checkout_price": 5701,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-10",
+              "price": 5672,
+              "tag_price": 6995,
+              "checkout_price": 5672,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-11",
+              "price": 5281,
+              "tag_price": 6995,
+              "checkout_price": 5281,
+              "sale_event": "11.11 Mega Sale"
+            },
+            {
+              "date": "2026-11-12",
+              "price": 5632,
+              "tag_price": 6995,
+              "checkout_price": 5632,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-13",
+              "price": 5623,
+              "tag_price": 6995,
+              "checkout_price": 5623,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-14",
+              "price": 5623,
+              "tag_price": 6995,
+              "checkout_price": 5623,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-15",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-11-16",
+              "price": 5646,
+              "tag_price": 6995,
+              "checkout_price": 5646,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-17",
+              "price": 5668,
+              "tag_price": 6995,
+              "checkout_price": 5668,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-18",
+              "price": 5695,
+              "tag_price": 6995,
+              "checkout_price": 5695,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-19",
+              "price": 5726,
+              "tag_price": 6995,
+              "checkout_price": 5726,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-20",
+              "price": 5757,
+              "tag_price": 6995,
+              "checkout_price": 5757,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-21",
+              "price": 5788,
+              "tag_price": 6995,
+              "checkout_price": 5788,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-22",
+              "price": 5817,
+              "tag_price": 6995,
+              "checkout_price": 5817,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-23",
+              "price": 5840,
+              "tag_price": 6995,
+              "checkout_price": 5840,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-24",
+              "price": 5858,
+              "tag_price": 6995,
+              "checkout_price": 5858,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-25",
+              "price": 5869,
+              "tag_price": 6995,
+              "checkout_price": 5869,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-26",
+              "price": 5873,
+              "tag_price": 6995,
+              "checkout_price": 5873,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-27",
+              "price": 5462,
+              "tag_price": 6995,
+              "checkout_price": 5462,
+              "sale_event": "Black Friday"
+            },
+            {
+              "date": "2026-11-28",
+              "price": 5860,
+              "tag_price": 6995,
+              "checkout_price": 5860,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-29",
+              "price": 5845,
+              "tag_price": 6995,
+              "checkout_price": 5845,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-30",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-01",
+              "price": 5806,
+              "tag_price": 6995,
+              "checkout_price": 5806,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-02",
+              "price": 5786,
+              "tag_price": 6995,
+              "checkout_price": 5786,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-03",
+              "price": 5768,
+              "tag_price": 6995,
+              "checkout_price": 5768,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-04",
+              "price": 5753,
+              "tag_price": 6995,
+              "checkout_price": 5753,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-05",
+              "price": 5744,
+              "tag_price": 6995,
+              "checkout_price": 5744,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-06",
+              "price": 5741,
+              "tag_price": 6995,
+              "checkout_price": 5741,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-07",
+              "price": 5744,
+              "tag_price": 6995,
+              "checkout_price": 5744,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-08",
+              "price": 5755,
+              "tag_price": 6995,
+              "checkout_price": 5755,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-09",
+              "price": 5772,
+              "tag_price": 6995,
+              "checkout_price": 5772,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-10",
+              "price": 5794,
+              "tag_price": 6995,
+              "checkout_price": 5794,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-11",
+              "price": 5820,
+              "tag_price": 6995,
+              "checkout_price": 5820,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-12",
+              "price": 5190,
+              "tag_price": 6995,
+              "checkout_price": 5190,
+              "sale_event": "12.12 Mega Sale"
+            },
+            {
+              "date": "2026-12-13",
+              "price": 5878,
+              "tag_price": 6995,
+              "checkout_price": 5878,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-14",
+              "price": 5905,
+              "tag_price": 6995,
+              "checkout_price": 5905,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-15",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-16",
+              "price": 5946,
+              "tag_price": 6995,
+              "checkout_price": 5946,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-17",
+              "price": 5957,
+              "tag_price": 6995,
+              "checkout_price": 5957,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-18",
+              "price": 5960,
+              "tag_price": 6995,
+              "checkout_price": 5960,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-19",
+              "price": 5954,
+              "tag_price": 6995,
+              "checkout_price": 5954,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-20",
+              "price": 5941,
+              "tag_price": 6995,
+              "checkout_price": 5941,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-21",
+              "price": 5920,
+              "tag_price": 6995,
+              "checkout_price": 5920,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-22",
+              "price": 5893,
+              "tag_price": 6995,
+              "checkout_price": 5893,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-23",
+              "price": 5861,
+              "tag_price": 6995,
+              "checkout_price": 5861,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-24",
+              "price": 5827,
+              "tag_price": 6995,
+              "checkout_price": 5827,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-25",
+              "price": 5791,
+              "tag_price": 6995,
+              "checkout_price": 5791,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-26",
+              "price": 5758,
+              "tag_price": 6995,
+              "checkout_price": 5758,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-27",
+              "price": 5727,
+              "tag_price": 6995,
+              "checkout_price": 5727,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-28",
+              "price": 5702,
+              "tag_price": 6995,
+              "checkout_price": 5702,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-29",
+              "price": 5684,
+              "tag_price": 6995,
+              "checkout_price": 5684,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-30",
+              "price": 5583,
+              "tag_price": 6995,
+              "checkout_price": 5583,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 5795,
+              "tag_price": 6995,
+              "checkout_price": 5795,
+              "sale_event": "1.1 Sale Eve"
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-10-03",
+          "price": 5628.41,
+          "tag_price": 6995,
+          "checkout_price": 5628.41,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-04",
+          "price": 5613.68,
+          "tag_price": 6995,
+          "checkout_price": 5613.68,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-05",
+          "price": 5595.49,
+          "tag_price": 6995,
+          "checkout_price": 5595.49,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-06",
+          "price": 5575.57,
+          "tag_price": 6995,
+          "checkout_price": 5575.57,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-07",
+          "price": 5555.75,
+          "tag_price": 6995,
+          "checkout_price": 5555.75,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-08",
+          "price": 5537.91,
+          "tag_price": 6995,
+          "checkout_price": 5537.91,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-09",
+          "price": 5523.78,
+          "tag_price": 6995,
+          "checkout_price": 5523.78,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-10",
+          "price": 5302.13,
+          "tag_price": 6995,
+          "checkout_price": 5302.13,
+          "sale_event": "10.10 Mega Sale"
+        },
+        {
+          "date": "2026-10-11",
+          "price": 5512.14,
+          "tag_price": 6995,
+          "checkout_price": 5512.14,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-12",
+          "price": 5516.37,
+          "tag_price": 6995,
+          "checkout_price": 5516.37,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-13",
+          "price": 5527.62,
+          "tag_price": 6995,
+          "checkout_price": 5527.62,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-14",
+          "price": 5545.5,
+          "tag_price": 6995,
+          "checkout_price": 5545.5,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-15",
+          "price": 5408.63,
+          "tag_price": 6995,
+          "checkout_price": 5408.63,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-10-16",
+          "price": 5597.07,
+          "tag_price": 6995,
+          "checkout_price": 5597.07,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-17",
+          "price": 5627.73,
+          "tag_price": 6995,
+          "checkout_price": 5627.73,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-18",
+          "price": 5659.16,
+          "tag_price": 6995,
+          "checkout_price": 5659.16,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-19",
+          "price": 5689.33,
+          "tag_price": 6995,
+          "checkout_price": 5689.33,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-20",
+          "price": 5716.29,
+          "tag_price": 6995,
+          "checkout_price": 5716.29,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-21",
+          "price": 5738.25,
+          "tag_price": 6995,
+          "checkout_price": 5738.25,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-22",
+          "price": 5995,
+          "tag_price": 6995,
+          "checkout_price": 5995,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-23",
+          "price": 5761.8,
+          "tag_price": 6995,
+          "checkout_price": 5761.8,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-24",
+          "price": 5761.8,
+          "tag_price": 6995,
+          "checkout_price": 5761.8,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-25",
+          "price": 5753.75,
+          "tag_price": 6995,
+          "checkout_price": 5753.75,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-26",
+          "price": 5738.17,
+          "tag_price": 6995,
+          "checkout_price": 5738.17,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-27",
+          "price": 5716.09,
+          "tag_price": 6995,
+          "checkout_price": 5716.09,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-28",
+          "price": 5688.95,
+          "tag_price": 6995,
+          "checkout_price": 5688.95,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-29",
+          "price": 5658.5,
+          "tag_price": 6995,
+          "checkout_price": 5658.5,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-30",
+          "price": 5408.63,
+          "tag_price": 6995,
+          "checkout_price": 5408.63,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-10-31",
+          "price": 5595.64,
+          "tag_price": 6995,
+          "checkout_price": 5595.64,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-01",
+          "price": 5567.16,
+          "tag_price": 6995,
+          "checkout_price": 5567.16,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-02",
+          "price": 5543.02,
+          "tag_price": 6995,
+          "checkout_price": 5543.02,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-03",
+          "price": 5524.57,
+          "tag_price": 6995,
+          "checkout_price": 5524.57,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-04",
+          "price": 5512.76,
+          "tag_price": 6995,
+          "checkout_price": 5512.76,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-05",
+          "price": 5508.02,
+          "tag_price": 6995,
+          "checkout_price": 5508.02,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-06",
+          "price": 5510.25,
+          "tag_price": 6995,
+          "checkout_price": 5510.25,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-07",
+          "price": 5518.86,
+          "tag_price": 6995,
+          "checkout_price": 5518.86,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-08",
+          "price": 5995,
+          "tag_price": 6995,
+          "checkout_price": 5995,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-09",
+          "price": 5550.53,
+          "tag_price": 6995,
+          "checkout_price": 5550.53,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-10",
+          "price": 5570.42,
+          "tag_price": 6995,
+          "checkout_price": 5570.42,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-11",
+          "price": 5142.38,
+          "tag_price": 6995,
+          "checkout_price": 5142.38,
+          "sale_event": "11.11 Mega Sale"
+        },
+        {
+          "date": "2026-11-12",
+          "price": 5609.14,
+          "tag_price": 6995,
+          "checkout_price": 5609.14,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-13",
+          "price": 5624.38,
+          "tag_price": 6995,
+          "checkout_price": 5624.38,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-14",
+          "price": 5634.84,
+          "tag_price": 6995,
+          "checkout_price": 5634.84,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-15",
+          "price": 5408.63,
+          "tag_price": 6995,
+          "checkout_price": 5408.63,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-11-16",
+          "price": 5637.56,
+          "tag_price": 6995,
+          "checkout_price": 5637.56,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-17",
+          "price": 5629.1,
+          "tag_price": 6995,
+          "checkout_price": 5629.1,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-18",
+          "price": 5614.47,
+          "tag_price": 6995,
+          "checkout_price": 5614.47,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-19",
+          "price": 5594.56,
+          "tag_price": 6995,
+          "checkout_price": 5594.56,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-20",
+          "price": 5570.71,
+          "tag_price": 6995,
+          "checkout_price": 5570.71,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-21",
+          "price": 5544.58,
+          "tag_price": 6995,
+          "checkout_price": 5544.58,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-22",
+          "price": 5518.05,
+          "tag_price": 6995,
+          "checkout_price": 5518.05,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-23",
+          "price": 5493.08,
+          "tag_price": 6995,
+          "checkout_price": 5493.08,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-24",
+          "price": 5471.56,
+          "tag_price": 6995,
+          "checkout_price": 5471.56,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-25",
+          "price": 5455.18,
+          "tag_price": 6995,
+          "checkout_price": 5455.18,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-26",
+          "price": 5445.3,
+          "tag_price": 6995,
+          "checkout_price": 5445.3,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-27",
+          "price": 5302.13,
+          "tag_price": 6995,
+          "checkout_price": 5302.13,
+          "sale_event": "Black Friday"
+        },
+        {
+          "date": "2026-11-28",
+          "price": 5448.3,
+          "tag_price": 6995,
+          "checkout_price": 5448.3,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-29",
+          "price": 5461.52,
+          "tag_price": 6995,
+          "checkout_price": 5461.52,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-30",
+          "price": 5408.63,
+          "tag_price": 6995,
+          "checkout_price": 5408.63,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-12-01",
+          "price": 5508.32,
+          "tag_price": 6995,
+          "checkout_price": 5508.32,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-02",
+          "price": 5539.27,
+          "tag_price": 6995,
+          "checkout_price": 5539.27,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-03",
+          "price": 5572.91,
+          "tag_price": 6995,
+          "checkout_price": 5572.91,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-04",
+          "price": 5607.23,
+          "tag_price": 6995,
+          "checkout_price": 5607.23,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-05",
+          "price": 5640.18,
+          "tag_price": 6995,
+          "checkout_price": 5640.18,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-06",
+          "price": 5669.83,
+          "tag_price": 6995,
+          "checkout_price": 5669.83,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-07",
+          "price": 5694.46,
+          "tag_price": 6995,
+          "checkout_price": 5694.46,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-08",
+          "price": 5712.73,
+          "tag_price": 6995,
+          "checkout_price": 5712.73,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-09",
+          "price": 5723.76,
+          "tag_price": 6995,
+          "checkout_price": 5723.76,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-10",
+          "price": 5727.15,
+          "tag_price": 6995,
+          "checkout_price": 5727.15,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-11",
+          "price": 5723.05,
+          "tag_price": 6995,
+          "checkout_price": 5723.05,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-12",
+          "price": 5062.51,
+          "tag_price": 6995,
+          "checkout_price": 5062.51,
+          "sale_event": "12.12 Mega Sale"
+        },
+        {
+          "date": "2026-12-13",
+          "price": 5695.52,
+          "tag_price": 6995,
+          "checkout_price": 5695.52,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-14",
+          "price": 5674.73,
+          "tag_price": 6995,
+          "checkout_price": 5674.73,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-15",
+          "price": 5408.63,
+          "tag_price": 6995,
+          "checkout_price": 5408.63,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-12-16",
+          "price": 5627.83,
+          "tag_price": 6995,
+          "checkout_price": 5627.83,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-17",
+          "price": 5605.53,
+          "tag_price": 6995,
+          "checkout_price": 5605.53,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-18",
+          "price": 5586.39,
+          "tag_price": 6995,
+          "checkout_price": 5586.39,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-19",
+          "price": 5571.87,
+          "tag_price": 6995,
+          "checkout_price": 5571.87,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-20",
+          "price": 5563.09,
+          "tag_price": 6995,
+          "checkout_price": 5563.09,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-21",
+          "price": 5560.66,
+          "tag_price": 6995,
+          "checkout_price": 5560.66,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-22",
+          "price": 5564.7,
+          "tag_price": 6995,
+          "checkout_price": 5564.7,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-23",
+          "price": 5574.83,
+          "tag_price": 6995,
+          "checkout_price": 5574.83,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-24",
+          "price": 5590.15,
+          "tag_price": 6995,
+          "checkout_price": 5590.15,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-25",
+          "price": 5609.35,
+          "tag_price": 6995,
+          "checkout_price": 5609.35,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-26",
+          "price": 5630.82,
+          "tag_price": 6995,
+          "checkout_price": 5630.82,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-27",
+          "price": 5652.71,
+          "tag_price": 6995,
+          "checkout_price": 5652.71,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-28",
+          "price": 5673.12,
+          "tag_price": 6995,
+          "checkout_price": 5673.12,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-29",
+          "price": 5690.23,
+          "tag_price": 6995,
+          "checkout_price": 5690.23,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-30",
+          "price": 5408.63,
+          "tag_price": 6995,
+          "checkout_price": 5408.63,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-12-31",
+          "price": 5099.6,
+          "tag_price": 6995,
+          "checkout_price": 5099.6,
+          "sale_event": "1.1 Sale Eve"
+        }
+      ]
+    },
+    {
+      "id": "sample-baseus-fm11-magnetic",
+      "group_id": "baseus-fm11-10000",
+      "name": "Baseus FM11 22.5W Magnetic Mini Powerbank 10000mAh",
+      "brand": "Baseus",
+      "category": "Power Banks",
+      "is_sample": true,
+      "data_origin": "sample",
+      "image": "images/products/sample-baseus-fm11-magnetic.jpg",
+      "proof_image": null,
+      "proof_caption": "Sample PH market tracking — Shopee Mall hits 90-day All-Time Low at ₱1,777.",
+      "variants": [
+        {
+          "variant_id": "baseus-fm11-blue-shp",
+          "label": "10000mAh — Blue",
+          "color": "Blue",
+          "storage": null,
+          "size": "10000mAh",
+          "platform": "shopee",
+          "store_badge": "Shopee Mall",
+          "checkout_price": 1777,
+          "tag_price": 2990,
+          "usual_price": 1995,
+          "low_90d": 1777,
+          "high_90d": 2250,
+          "vs_usual_pct": -10.9,
+          "verdict": "LEGIT ALL-TIME LOW",
+          "voucher_note": "Up to ₱215 off Baseus Flagship Store voucher",
+          "how_to_get": "Collect Baseus Flagship Store voucher (up to ₱215 off) + platform free-shipping voucher at Shopee Mall checkout.",
+          "status": "LIVE",
+          "last_checked": "2026-12-31T03:20:51+08:00",
+          "url": "https://shopee.ph/search?keyword=Baseus%20FM11%2022.5W%20Magnetic%20Powerbank%2010000mAh",
+          "affiliate_url": "https://shopee.ph/search?keyword=Baseus%20FM11%2022.5W%20Magnetic%20Powerbank%2010000mAh",
+          "is_cheapest": true,
+          "history": [
+            {
+              "date": "2026-10-03",
+              "price": 2032,
+              "tag_price": 2990,
+              "checkout_price": 2032,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-04",
+              "price": 2022,
+              "tag_price": 2990,
+              "checkout_price": 2022,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-05",
+              "price": 2010,
+              "tag_price": 2990,
+              "checkout_price": 2010,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-06",
+              "price": 1998,
+              "tag_price": 2990,
+              "checkout_price": 1998,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-07",
+              "price": 1986,
+              "tag_price": 2990,
+              "checkout_price": 1986,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-08",
+              "price": 1974,
+              "tag_price": 2990,
+              "checkout_price": 1974,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-09",
+              "price": 1964,
+              "tag_price": 2990,
+              "checkout_price": 1964,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-10",
+              "price": 1875,
+              "tag_price": 2990,
+              "checkout_price": 1875,
+              "sale_event": "10.10 Mega Sale"
+            },
+            {
+              "date": "2026-10-11",
+              "price": 1951,
+              "tag_price": 2990,
+              "checkout_price": 1951,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-12",
+              "price": 1948,
+              "tag_price": 2990,
+              "checkout_price": 1948,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-13",
+              "price": 1948,
+              "tag_price": 2990,
+              "checkout_price": 1948,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-14",
+              "price": 1950,
+              "tag_price": 2990,
+              "checkout_price": 1950,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-15",
+              "price": 1919,
+              "tag_price": 2990,
+              "checkout_price": 1919,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-16",
+              "price": 1961,
+              "tag_price": 2990,
+              "checkout_price": 1961,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-17",
+              "price": 1969,
+              "tag_price": 2990,
+              "checkout_price": 1969,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-18",
+              "price": 1978,
+              "tag_price": 2990,
+              "checkout_price": 1978,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-19",
+              "price": 1986,
+              "tag_price": 2990,
+              "checkout_price": 1986,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-20",
+              "price": 1994,
+              "tag_price": 2990,
+              "checkout_price": 1994,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-21",
+              "price": 2000,
+              "tag_price": 2990,
+              "checkout_price": 2000,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-22",
+              "price": 2250,
+              "tag_price": 2990,
+              "checkout_price": 2250,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-23",
+              "price": 2007,
+              "tag_price": 2990,
+              "checkout_price": 2007,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-24",
+              "price": 2007,
+              "tag_price": 2990,
+              "checkout_price": 2007,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-25",
+              "price": 2005,
+              "tag_price": 2990,
+              "checkout_price": 2005,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-26",
+              "price": 2001,
+              "tag_price": 2990,
+              "checkout_price": 2001,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-27",
+              "price": 1995,
+              "tag_price": 2990,
+              "checkout_price": 1995,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-28",
+              "price": 1987,
+              "tag_price": 2990,
+              "checkout_price": 1987,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-29",
+              "price": 1980,
+              "tag_price": 2990,
+              "checkout_price": 1980,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-30",
+              "price": 1919,
+              "tag_price": 2990,
+              "checkout_price": 1919,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-31",
+              "price": 1965,
+              "tag_price": 2990,
+              "checkout_price": 1965,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-01",
+              "price": 1960,
+              "tag_price": 2990,
+              "checkout_price": 1960,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-02",
+              "price": 1956,
+              "tag_price": 2990,
+              "checkout_price": 1956,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-03",
+              "price": 1955,
+              "tag_price": 2990,
+              "checkout_price": 1955,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-04",
+              "price": 1956,
+              "tag_price": 2990,
+              "checkout_price": 1956,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-05",
+              "price": 1960,
+              "tag_price": 2990,
+              "checkout_price": 1960,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-06",
+              "price": 1967,
+              "tag_price": 2990,
+              "checkout_price": 1967,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-07",
+              "price": 1975,
+              "tag_price": 2990,
+              "checkout_price": 1975,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-08",
+              "price": 2250,
+              "tag_price": 2990,
+              "checkout_price": 2250,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-09",
+              "price": 1997,
+              "tag_price": 2990,
+              "checkout_price": 1997,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-10",
+              "price": 2009,
+              "tag_price": 2990,
+              "checkout_price": 2009,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-11",
+              "price": 1810,
+              "tag_price": 2990,
+              "checkout_price": 1810,
+              "sale_event": "11.11 Mega Sale"
+            },
+            {
+              "date": "2026-11-12",
+              "price": 2032,
+              "tag_price": 2990,
+              "checkout_price": 2032,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-13",
+              "price": 2041,
+              "tag_price": 2990,
+              "checkout_price": 2041,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-14",
+              "price": 2047,
+              "tag_price": 2990,
+              "checkout_price": 2047,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-15",
+              "price": 1919,
+              "tag_price": 2990,
+              "checkout_price": 1919,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-11-16",
+              "price": 2053,
+              "tag_price": 2990,
+              "checkout_price": 2053,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-17",
+              "price": 2052,
+              "tag_price": 2990,
+              "checkout_price": 2052,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-18",
+              "price": 2047,
+              "tag_price": 2990,
+              "checkout_price": 2047,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-19",
+              "price": 2041,
+              "tag_price": 2990,
+              "checkout_price": 2041,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-20",
+              "price": 2032,
+              "tag_price": 2990,
+              "checkout_price": 2032,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-21",
+              "price": 2023,
+              "tag_price": 2990,
+              "checkout_price": 2023,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2012,
+              "tag_price": 2990,
+              "checkout_price": 2012,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2002,
+              "tag_price": 2990,
+              "checkout_price": 2002,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1993,
+              "tag_price": 2990,
+              "checkout_price": 1993,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1985,
+              "tag_price": 2990,
+              "checkout_price": 1985,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1979,
+              "tag_price": 2990,
+              "checkout_price": 1979,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1875,
+              "tag_price": 2990,
+              "checkout_price": 1875,
+              "sale_event": "Black Friday"
+            },
+            {
+              "date": "2026-11-28",
+              "price": 1974,
+              "tag_price": 2990,
+              "checkout_price": 1974,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-29",
+              "price": 1975,
+              "tag_price": 2990,
+              "checkout_price": 1975,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-30",
+              "price": 1919,
+              "tag_price": 2990,
+              "checkout_price": 1919,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-01",
+              "price": 1983,
+              "tag_price": 2990,
+              "checkout_price": 1983,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-02",
+              "price": 1989,
+              "tag_price": 2990,
+              "checkout_price": 1989,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-03",
+              "price": 1996,
+              "tag_price": 2990,
+              "checkout_price": 1996,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-04",
+              "price": 2003,
+              "tag_price": 2990,
+              "checkout_price": 2003,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-05",
+              "price": 2009,
+              "tag_price": 2990,
+              "checkout_price": 2009,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-06",
+              "price": 2014,
+              "tag_price": 2990,
+              "checkout_price": 2014,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-07",
+              "price": 2018,
+              "tag_price": 2990,
+              "checkout_price": 2018,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-08",
+              "price": 2019,
+              "tag_price": 2990,
+              "checkout_price": 2019,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-09",
+              "price": 2018,
+              "tag_price": 2990,
+              "checkout_price": 2018,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-10",
+              "price": 2014,
+              "tag_price": 2990,
+              "checkout_price": 2014,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-11",
+              "price": 2008,
+              "tag_price": 2990,
+              "checkout_price": 2008,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-12",
+              "price": 1832,
+              "tag_price": 2990,
+              "checkout_price": 1832,
+              "sale_event": "12.12 Mega Sale"
+            },
+            {
+              "date": "2026-12-13",
+              "price": 1990,
+              "tag_price": 2990,
+              "checkout_price": 1990,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-14",
+              "price": 1980,
+              "tag_price": 2990,
+              "checkout_price": 1980,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-15",
+              "price": 1919,
+              "tag_price": 2990,
+              "checkout_price": 1919,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-16",
+              "price": 1959,
+              "tag_price": 2990,
+              "checkout_price": 1959,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-17",
+              "price": 1950,
+              "tag_price": 2990,
+              "checkout_price": 1950,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-18",
+              "price": 1943,
+              "tag_price": 2990,
+              "checkout_price": 1943,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-19",
+              "price": 1938,
+              "tag_price": 2990,
+              "checkout_price": 1938,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-20",
+              "price": 1936,
+              "tag_price": 2990,
+              "checkout_price": 1936,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-21",
+              "price": 1937,
+              "tag_price": 2990,
+              "checkout_price": 1937,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-22",
+              "price": 1940,
+              "tag_price": 2990,
+              "checkout_price": 1940,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-23",
+              "price": 1947,
+              "tag_price": 2990,
+              "checkout_price": 1947,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-24",
+              "price": 1955,
+              "tag_price": 2990,
+              "checkout_price": 1955,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-25",
+              "price": 1965,
+              "tag_price": 2990,
+              "checkout_price": 1965,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-26",
+              "price": 1977,
+              "tag_price": 2990,
+              "checkout_price": 1977,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-27",
+              "price": 1988,
+              "tag_price": 2990,
+              "checkout_price": 1988,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-28",
+              "price": 2000,
+              "tag_price": 2990,
+              "checkout_price": 2000,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-29",
+              "price": 2010,
+              "tag_price": 2990,
+              "checkout_price": 2010,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-30",
+              "price": 1919,
+              "tag_price": 2990,
+              "checkout_price": 1919,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 1777,
+              "tag_price": 2990,
+              "checkout_price": 1777,
+              "sale_event": "1.1 Sale Eve"
+            }
+          ]
+        },
+        {
+          "variant_id": "baseus-fm11-purple-laz",
+          "label": "10000mAh — Purple",
+          "color": "Purple",
+          "storage": null,
+          "size": "10000mAh",
+          "platform": "lazada",
+          "store_badge": "LazMall",
+          "checkout_price": 1793.53,
+          "tag_price": 2990,
+          "usual_price": 1995,
+          "low_90d": 1785,
+          "high_90d": 2250,
+          "vs_usual_pct": -10.1,
+          "verdict": "GOOD DROP",
+          "voucher_note": "₱50 store voucher auto-applied on LazMall",
+          "how_to_get": "Collect ₱50 store voucher on Baseus LazMall to drop ₱1,843.53 -> ₱1,793.53.",
+          "status": "LIVE",
+          "last_checked": "2026-12-31T03:20:51+08:00",
+          "url": "https://www.lazada.com.ph/catalog/?q=Baseus+FM11+22.5W+Magnetic+Powerbank+10000mAh",
+          "affiliate_url": "https://www.lazada.com.ph/catalog/?q=Baseus+FM11+22.5W+Magnetic+Powerbank+10000mAh",
+          "is_cheapest": false,
+          "history": [
+            {
+              "date": "2026-10-03",
+              "price": 1966.82,
+              "tag_price": 2990,
+              "checkout_price": 1966.82,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-04",
+              "price": 1961.11,
+              "tag_price": 2990,
+              "checkout_price": 1961.11,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-05",
+              "price": 1957.94,
+              "tag_price": 2990,
+              "checkout_price": 1957.94,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-06",
+              "price": 1957.38,
+              "tag_price": 2990,
+              "checkout_price": 1957.38,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-07",
+              "price": 1959.31,
+              "tag_price": 2990,
+              "checkout_price": 1959.31,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-08",
+              "price": 1963.44,
+              "tag_price": 2990,
+              "checkout_price": 1963.44,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-09",
+              "price": 1969.31,
+              "tag_price": 2990,
+              "checkout_price": 1969.31,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-10",
+              "price": 1879.5,
+              "tag_price": 2990,
+              "checkout_price": 1879.5,
+              "sale_event": "10.10 Mega Sale"
+            },
+            {
+              "date": "2026-10-11",
+              "price": 1983.95,
+              "tag_price": 2990,
+              "checkout_price": 1983.95,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-12",
+              "price": 1991.39,
+              "tag_price": 2990,
+              "checkout_price": 1991.39,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-13",
+              "price": 1998.03,
+              "tag_price": 2990,
+              "checkout_price": 1998.03,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-14",
+              "price": 2003.29,
+              "tag_price": 2990,
+              "checkout_price": 2003.29,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-15",
+              "price": 1921.5,
+              "tag_price": 2990,
+              "checkout_price": 1921.5,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-16",
+              "price": 2007.94,
+              "tag_price": 2990,
+              "checkout_price": 2007.94,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-17",
+              "price": 2006.87,
+              "tag_price": 2990,
+              "checkout_price": 2006.87,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-18",
+              "price": 2003.52,
+              "tag_price": 2990,
+              "checkout_price": 2003.52,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-19",
+              "price": 1998.12,
+              "tag_price": 2990,
+              "checkout_price": 1998.12,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-20",
+              "price": 1991.04,
+              "tag_price": 2990,
+              "checkout_price": 1991.04,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-21",
+              "price": 1982.82,
+              "tag_price": 2990,
+              "checkout_price": 1982.82,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-22",
+              "price": 2250,
+              "tag_price": 2990,
+              "checkout_price": 2250,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-23",
+              "price": 1965.49,
+              "tag_price": 2990,
+              "checkout_price": 1965.49,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-24",
+              "price": 1957.75,
+              "tag_price": 2990,
+              "checkout_price": 1957.75,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-25",
+              "price": 1951.49,
+              "tag_price": 2990,
+              "checkout_price": 1951.49,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-26",
+              "price": 1947.27,
+              "tag_price": 2990,
+              "checkout_price": 1947.27,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-27",
+              "price": 1945.49,
+              "tag_price": 2990,
+              "checkout_price": 1945.49,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-28",
+              "price": 1946.4,
+              "tag_price": 2990,
+              "checkout_price": 1946.4,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-29",
+              "price": 1950.06,
+              "tag_price": 2990,
+              "checkout_price": 1950.06,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-30",
+              "price": 1921.5,
+              "tag_price": 2990,
+              "checkout_price": 1921.5,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-31",
+              "price": 1964.97,
+              "tag_price": 2990,
+              "checkout_price": 1964.97,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-01",
+              "price": 1975.43,
+              "tag_price": 2990,
+              "checkout_price": 1975.43,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-02",
+              "price": 1987.14,
+              "tag_price": 2990,
+              "checkout_price": 1987.14,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-03",
+              "price": 1999.41,
+              "tag_price": 2990,
+              "checkout_price": 1999.41,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-04",
+              "price": 2011.5,
+              "tag_price": 2990,
+              "checkout_price": 2011.5,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-05",
+              "price": 2022.7,
+              "tag_price": 2990,
+              "checkout_price": 2022.7,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-06",
+              "price": 2032.35,
+              "tag_price": 2990,
+              "checkout_price": 2032.35,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-07",
+              "price": 2039.89,
+              "tag_price": 2990,
+              "checkout_price": 2039.89,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-08",
+              "price": 2250,
+              "tag_price": 2990,
+              "checkout_price": 2250,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-09",
+              "price": 2047.23,
+              "tag_price": 2990,
+              "checkout_price": 2047.23,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-10",
+              "price": 2046.74,
+              "tag_price": 2990,
+              "checkout_price": 2046.74,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-11",
+              "price": 1816.5,
+              "tag_price": 2990,
+              "checkout_price": 1816.5,
+              "sale_event": "11.11 Mega Sale"
+            },
+            {
+              "date": "2026-11-12",
+              "price": 2038.15,
+              "tag_price": 2990,
+              "checkout_price": 2038.15,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-13",
+              "price": 2030.85,
+              "tag_price": 2990,
+              "checkout_price": 2030.85,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-14",
+              "price": 2022.3,
+              "tag_price": 2990,
+              "checkout_price": 2022.3,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-15",
+              "price": 1921.5,
+              "tag_price": 2990,
+              "checkout_price": 1921.5,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-11-16",
+              "price": 2004.15,
+              "tag_price": 2990,
+              "checkout_price": 2004.15,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-17",
+              "price": 1995.92,
+              "tag_price": 2990,
+              "checkout_price": 1995.92,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-18",
+              "price": 1989.06,
+              "tag_price": 2990,
+              "checkout_price": 1989.06,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-19",
+              "price": 1984.05,
+              "tag_price": 2990,
+              "checkout_price": 1984.05,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-20",
+              "price": 1981.22,
+              "tag_price": 2990,
+              "checkout_price": 1981.22,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-21",
+              "price": 1980.72,
+              "tag_price": 2990,
+              "checkout_price": 1980.72,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-22",
+              "price": 1982.51,
+              "tag_price": 2990,
+              "checkout_price": 1982.51,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1986.39,
+              "tag_price": 2990,
+              "checkout_price": 1986.39,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1991.96,
+              "tag_price": 2990,
+              "checkout_price": 1991.96,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1998.72,
+              "tag_price": 2990,
+              "checkout_price": 1998.72,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2006.06,
+              "tag_price": 2990,
+              "checkout_price": 2006.06,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1879.5,
+              "tag_price": 2990,
+              "checkout_price": 1879.5,
+              "sale_event": "Black Friday"
+            },
+            {
+              "date": "2026-11-28",
+              "price": 2019.77,
+              "tag_price": 2990,
+              "checkout_price": 2019.77,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-29",
+              "price": 2024.86,
+              "tag_price": 2990,
+              "checkout_price": 2024.86,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-30",
+              "price": 1921.5,
+              "tag_price": 2990,
+              "checkout_price": 1921.5,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-01",
+              "price": 2028.94,
+              "tag_price": 2990,
+              "checkout_price": 2028.94,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-02",
+              "price": 2027.32,
+              "tag_price": 2990,
+              "checkout_price": 2027.32,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-03",
+              "price": 2023.14,
+              "tag_price": 2990,
+              "checkout_price": 2023.14,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-04",
+              "price": 2016.56,
+              "tag_price": 2990,
+              "checkout_price": 2016.56,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-05",
+              "price": 2007.88,
+              "tag_price": 2990,
+              "checkout_price": 2007.88,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-06",
+              "price": 1997.61,
+              "tag_price": 2990,
+              "checkout_price": 1997.61,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-07",
+              "price": 1986.34,
+              "tag_price": 2990,
+              "checkout_price": 1986.34,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-08",
+              "price": 1974.77,
+              "tag_price": 2990,
+              "checkout_price": 1974.77,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-09",
+              "price": 1963.62,
+              "tag_price": 2990,
+              "checkout_price": 1963.62,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-10",
+              "price": 1953.6,
+              "tag_price": 2990,
+              "checkout_price": 1953.6,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-11",
+              "price": 1945.33,
+              "tag_price": 2990,
+              "checkout_price": 1945.33,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-12",
+              "price": 1785,
+              "tag_price": 2990,
+              "checkout_price": 1785,
+              "sale_event": "12.12 Mega Sale"
+            },
+            {
+              "date": "2026-12-13",
+              "price": 1936.03,
+              "tag_price": 2990,
+              "checkout_price": 1936.03,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-14",
+              "price": 1935.57,
+              "tag_price": 2990,
+              "checkout_price": 1935.57,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-15",
+              "price": 1921.5,
+              "tag_price": 2990,
+              "checkout_price": 1921.5,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-16",
+              "price": 1943.08,
+              "tag_price": 2990,
+              "checkout_price": 1943.08,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-17",
+              "price": 1950.5,
+              "tag_price": 2990,
+              "checkout_price": 1950.5,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-18",
+              "price": 1959.74,
+              "tag_price": 2990,
+              "checkout_price": 1959.74,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-19",
+              "price": 1970.17,
+              "tag_price": 2990,
+              "checkout_price": 1970.17,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-20",
+              "price": 1981.1,
+              "tag_price": 2990,
+              "checkout_price": 1981.1,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-21",
+              "price": 1991.81,
+              "tag_price": 2990,
+              "checkout_price": 1991.81,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-22",
+              "price": 2001.61,
+              "tag_price": 2990,
+              "checkout_price": 2001.61,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-23",
+              "price": 2009.91,
+              "tag_price": 2990,
+              "checkout_price": 2009.91,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-24",
+              "price": 2016.22,
+              "tag_price": 2990,
+              "checkout_price": 2016.22,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-25",
+              "price": 2020.21,
+              "tag_price": 2990,
+              "checkout_price": 2020.21,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-26",
+              "price": 2021.73,
+              "tag_price": 2990,
+              "checkout_price": 2021.73,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-27",
+              "price": 2020.81,
+              "tag_price": 2990,
+              "checkout_price": 2020.81,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-28",
+              "price": 2017.67,
+              "tag_price": 2990,
+              "checkout_price": 2017.67,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-29",
+              "price": 2012.71,
+              "tag_price": 2990,
+              "checkout_price": 2012.71,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-30",
+              "price": 1921.5,
+              "tag_price": 2990,
+              "checkout_price": 1921.5,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 1793.53,
+              "tag_price": 2990,
+              "checkout_price": 1793.53,
+              "sale_event": "1.1 Sale Eve"
+            }
+          ]
+        },
+        {
+          "variant_id": "baseus-fm11-white-ttk",
+          "label": "10000mAh — White",
+          "color": "White",
+          "storage": null,
+          "size": "10000mAh",
+          "platform": "tiktok",
+          "store_badge": "TikTok Mall",
+          "checkout_price": 1849,
+          "tag_price": 2990,
+          "usual_price": 1995,
+          "low_90d": 1810,
+          "high_90d": 2250,
+          "vs_usual_pct": -7.3,
+          "verdict": "GOOD DROP",
+          "voucher_note": "₱150 TikTok Shop live voucher available",
+          "how_to_get": "Claim TikTok Shop platform voucher at checkout — drops ₱1,999 tag to ₱1,849.",
+          "status": "LIVE",
+          "last_checked": "2026-12-31T03:20:51+08:00",
+          "url": "https://shop.tiktok.com/ph/k/baseus-magnetic-powerbank",
+          "affiliate_url": "https://shop.tiktok.com/ph/k/baseus-magnetic-powerbank",
+          "is_cheapest": false,
+          "history": [
+            {
+              "date": "2026-10-03",
+              "price": 1986,
+              "tag_price": 2990,
+              "checkout_price": 1986,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-04",
+              "price": 1993,
+              "tag_price": 2990,
+              "checkout_price": 1993,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-05",
+              "price": 2000,
+              "tag_price": 2990,
+              "checkout_price": 2000,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-06",
+              "price": 2006,
+              "tag_price": 2990,
+              "checkout_price": 2006,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-07",
+              "price": 2010,
+              "tag_price": 2990,
+              "checkout_price": 2010,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-08",
+              "price": 2013,
+              "tag_price": 2990,
+              "checkout_price": 2013,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-09",
+              "price": 2013,
+              "tag_price": 2990,
+              "checkout_price": 2013,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-10",
+              "price": 1893,
+              "tag_price": 2990,
+              "checkout_price": 1893,
+              "sale_event": "10.10 Mega Sale"
+            },
+            {
+              "date": "2026-10-11",
+              "price": 2007,
+              "tag_price": 2990,
+              "checkout_price": 2007,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-12",
+              "price": 2000,
+              "tag_price": 2990,
+              "checkout_price": 2000,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-13",
+              "price": 1992,
+              "tag_price": 2990,
+              "checkout_price": 1992,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-14",
+              "price": 1983,
+              "tag_price": 2990,
+              "checkout_price": 1983,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-15",
+              "price": 1930,
+              "tag_price": 2990,
+              "checkout_price": 1930,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-16",
+              "price": 1963,
+              "tag_price": 2990,
+              "checkout_price": 1963,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-17",
+              "price": 1954,
+              "tag_price": 2990,
+              "checkout_price": 1954,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-18",
+              "price": 1947,
+              "tag_price": 2990,
+              "checkout_price": 1947,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-19",
+              "price": 1942,
+              "tag_price": 2990,
+              "checkout_price": 1942,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-20",
+              "price": 1939,
+              "tag_price": 2990,
+              "checkout_price": 1939,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-21",
+              "price": 1939,
+              "tag_price": 2990,
+              "checkout_price": 1939,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-22",
+              "price": 2250,
+              "tag_price": 2990,
+              "checkout_price": 2250,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-23",
+              "price": 1947,
+              "tag_price": 2990,
+              "checkout_price": 1947,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-24",
+              "price": 1956,
+              "tag_price": 2990,
+              "checkout_price": 1956,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-25",
+              "price": 1966,
+              "tag_price": 2990,
+              "checkout_price": 1966,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-26",
+              "price": 1977,
+              "tag_price": 2990,
+              "checkout_price": 1977,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-27",
+              "price": 1989,
+              "tag_price": 2990,
+              "checkout_price": 1989,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-28",
+              "price": 2001,
+              "tag_price": 2990,
+              "checkout_price": 2001,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-29",
+              "price": 2012,
+              "tag_price": 2990,
+              "checkout_price": 2012,
+              "sale_event": null
+            },
+            {
+              "date": "2026-10-30",
+              "price": 1930,
+              "tag_price": 2990,
+              "checkout_price": 1930,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-10-31",
+              "price": 2030,
+              "tag_price": 2990,
+              "checkout_price": 2030,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-01",
+              "price": 2035,
+              "tag_price": 2990,
+              "checkout_price": 2035,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-02",
+              "price": 2038,
+              "tag_price": 2990,
+              "checkout_price": 2038,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-03",
+              "price": 2038,
+              "tag_price": 2990,
+              "checkout_price": 2038,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-04",
+              "price": 2036,
+              "tag_price": 2990,
+              "checkout_price": 2036,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-05",
+              "price": 2031,
+              "tag_price": 2990,
+              "checkout_price": 2031,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-06",
+              "price": 2025,
+              "tag_price": 2990,
+              "checkout_price": 2025,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-07",
+              "price": 2017,
+              "tag_price": 2990,
+              "checkout_price": 2017,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-08",
+              "price": 2250,
+              "tag_price": 2990,
+              "checkout_price": 2250,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-09",
+              "price": 2001,
+              "tag_price": 2990,
+              "checkout_price": 2001,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-10",
+              "price": 1994,
+              "tag_price": 2990,
+              "checkout_price": 1994,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-11",
+              "price": 1838,
+              "tag_price": 2990,
+              "checkout_price": 1838,
+              "sale_event": "11.11 Mega Sale"
+            },
+            {
+              "date": "2026-11-12",
+              "price": 1985,
+              "tag_price": 2990,
+              "checkout_price": 1985,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-13",
+              "price": 1983,
+              "tag_price": 2990,
+              "checkout_price": 1983,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-14",
+              "price": 1984,
+              "tag_price": 2990,
+              "checkout_price": 1984,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-15",
+              "price": 1930,
+              "tag_price": 2990,
+              "checkout_price": 1930,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-11-16",
+              "price": 1991,
+              "tag_price": 2990,
+              "checkout_price": 1991,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-17",
+              "price": 1998,
+              "tag_price": 2990,
+              "checkout_price": 1998,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-18",
+              "price": 2006,
+              "tag_price": 2990,
+              "checkout_price": 2006,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-19",
+              "price": 2014,
+              "tag_price": 2990,
+              "checkout_price": 2014,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-20",
+              "price": 2022,
+              "tag_price": 2990,
+              "checkout_price": 2022,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-21",
+              "price": 2029,
+              "tag_price": 2990,
+              "checkout_price": 2029,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2034,
+              "tag_price": 2990,
+              "checkout_price": 2034,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2038,
+              "tag_price": 2990,
+              "checkout_price": 2038,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2039,
+              "tag_price": 2990,
+              "checkout_price": 2039,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2038,
+              "tag_price": 2990,
+              "checkout_price": 2038,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2034,
+              "tag_price": 2990,
+              "checkout_price": 2034,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1893,
+              "tag_price": 2990,
+              "checkout_price": 1893,
+              "sale_event": "Black Friday"
+            },
+            {
+              "date": "2026-11-28",
+              "price": 2018,
+              "tag_price": 2990,
+              "checkout_price": 2018,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-29",
+              "price": 2007,
+              "tag_price": 2990,
+              "checkout_price": 2007,
+              "sale_event": null
+            },
+            {
+              "date": "2026-11-30",
+              "price": 1930,
+              "tag_price": 2990,
+              "checkout_price": 1930,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-01",
+              "price": 1983,
+              "tag_price": 2990,
+              "checkout_price": 1983,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-02",
+              "price": 1972,
+              "tag_price": 2990,
+              "checkout_price": 1972,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-03",
+              "price": 1961,
+              "tag_price": 2990,
+              "checkout_price": 1961,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-04",
+              "price": 1952,
+              "tag_price": 2990,
+              "checkout_price": 1952,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-05",
+              "price": 1945,
+              "tag_price": 2990,
+              "checkout_price": 1945,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-06",
+              "price": 1940,
+              "tag_price": 2990,
+              "checkout_price": 1940,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-07",
+              "price": 1939,
+              "tag_price": 2990,
+              "checkout_price": 1939,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-08",
+              "price": 1940,
+              "tag_price": 2990,
+              "checkout_price": 1940,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-09",
+              "price": 1944,
+              "tag_price": 2990,
+              "checkout_price": 1944,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-10",
+              "price": 1950,
+              "tag_price": 2990,
+              "checkout_price": 1950,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-11",
+              "price": 1958,
+              "tag_price": 2990,
+              "checkout_price": 1958,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-12",
+              "price": 1810,
+              "tag_price": 2990,
+              "checkout_price": 1810,
+              "sale_event": "12.12 Mega Sale"
+            },
+            {
+              "date": "2026-12-13",
+              "price": 1978,
+              "tag_price": 2990,
+              "checkout_price": 1978,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-14",
+              "price": 1987,
+              "tag_price": 2990,
+              "checkout_price": 1987,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-15",
+              "price": 1930,
+              "tag_price": 2990,
+              "checkout_price": 1930,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-16",
+              "price": 2003,
+              "tag_price": 2990,
+              "checkout_price": 2003,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-17",
+              "price": 2009,
+              "tag_price": 2990,
+              "checkout_price": 2009,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-18",
+              "price": 2012,
+              "tag_price": 2990,
+              "checkout_price": 2012,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-19",
+              "price": 2013,
+              "tag_price": 2990,
+              "checkout_price": 2013,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-20",
+              "price": 2011,
+              "tag_price": 2990,
+              "checkout_price": 2011,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-21",
+              "price": 2008,
+              "tag_price": 2990,
+              "checkout_price": 2008,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-22",
+              "price": 2003,
+              "tag_price": 2990,
+              "checkout_price": 2003,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-23",
+              "price": 1996,
+              "tag_price": 2990,
+              "checkout_price": 1996,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-24",
+              "price": 1989,
+              "tag_price": 2990,
+              "checkout_price": 1989,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-25",
+              "price": 1982,
+              "tag_price": 2990,
+              "checkout_price": 1982,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-26",
+              "price": 1976,
+              "tag_price": 2990,
+              "checkout_price": 1976,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-27",
+              "price": 1971,
+              "tag_price": 2990,
+              "checkout_price": 1971,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-28",
+              "price": 1968,
+              "tag_price": 2990,
+              "checkout_price": 1968,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-29",
+              "price": 1967,
+              "tag_price": 2990,
+              "checkout_price": 1967,
+              "sale_event": null
+            },
+            {
+              "date": "2026-12-30",
+              "price": 1930,
+              "tag_price": 2990,
+              "checkout_price": 1930,
+              "sale_event": "Payday Sale"
+            },
+            {
+              "date": "2026-12-31",
+              "price": 1849,
+              "tag_price": 2990,
+              "checkout_price": 1849,
+              "sale_event": "1.1 Sale Eve"
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-10-03",
+          "price": 2032,
+          "tag_price": 2990,
+          "checkout_price": 2032,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-04",
+          "price": 2022,
+          "tag_price": 2990,
+          "checkout_price": 2022,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-05",
+          "price": 2010,
+          "tag_price": 2990,
+          "checkout_price": 2010,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-06",
+          "price": 1998,
+          "tag_price": 2990,
+          "checkout_price": 1998,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-07",
+          "price": 1986,
+          "tag_price": 2990,
+          "checkout_price": 1986,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-08",
+          "price": 1974,
+          "tag_price": 2990,
+          "checkout_price": 1974,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-09",
+          "price": 1964,
+          "tag_price": 2990,
+          "checkout_price": 1964,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-10",
+          "price": 1875,
+          "tag_price": 2990,
+          "checkout_price": 1875,
+          "sale_event": "10.10 Mega Sale"
+        },
+        {
+          "date": "2026-10-11",
+          "price": 1951,
+          "tag_price": 2990,
+          "checkout_price": 1951,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-12",
+          "price": 1948,
+          "tag_price": 2990,
+          "checkout_price": 1948,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-13",
+          "price": 1948,
+          "tag_price": 2990,
+          "checkout_price": 1948,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-14",
+          "price": 1950,
+          "tag_price": 2990,
+          "checkout_price": 1950,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-15",
+          "price": 1919,
+          "tag_price": 2990,
+          "checkout_price": 1919,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-10-16",
+          "price": 1961,
+          "tag_price": 2990,
+          "checkout_price": 1961,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-17",
+          "price": 1969,
+          "tag_price": 2990,
+          "checkout_price": 1969,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-18",
+          "price": 1978,
+          "tag_price": 2990,
+          "checkout_price": 1978,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-19",
+          "price": 1986,
+          "tag_price": 2990,
+          "checkout_price": 1986,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-20",
+          "price": 1994,
+          "tag_price": 2990,
+          "checkout_price": 1994,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-21",
+          "price": 2000,
+          "tag_price": 2990,
+          "checkout_price": 2000,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-22",
+          "price": 2250,
+          "tag_price": 2990,
+          "checkout_price": 2250,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-23",
+          "price": 2007,
+          "tag_price": 2990,
+          "checkout_price": 2007,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-24",
+          "price": 2007,
+          "tag_price": 2990,
+          "checkout_price": 2007,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-25",
+          "price": 2005,
+          "tag_price": 2990,
+          "checkout_price": 2005,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-26",
+          "price": 2001,
+          "tag_price": 2990,
+          "checkout_price": 2001,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-27",
+          "price": 1995,
+          "tag_price": 2990,
+          "checkout_price": 1995,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-28",
+          "price": 1987,
+          "tag_price": 2990,
+          "checkout_price": 1987,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-29",
+          "price": 1980,
+          "tag_price": 2990,
+          "checkout_price": 1980,
+          "sale_event": null
+        },
+        {
+          "date": "2026-10-30",
+          "price": 1919,
+          "tag_price": 2990,
+          "checkout_price": 1919,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-10-31",
+          "price": 1965,
+          "tag_price": 2990,
+          "checkout_price": 1965,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-01",
+          "price": 1960,
+          "tag_price": 2990,
+          "checkout_price": 1960,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-02",
+          "price": 1956,
+          "tag_price": 2990,
+          "checkout_price": 1956,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-03",
+          "price": 1955,
+          "tag_price": 2990,
+          "checkout_price": 1955,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-04",
+          "price": 1956,
+          "tag_price": 2990,
+          "checkout_price": 1956,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-05",
+          "price": 1960,
+          "tag_price": 2990,
+          "checkout_price": 1960,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-06",
+          "price": 1967,
+          "tag_price": 2990,
+          "checkout_price": 1967,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-07",
+          "price": 1975,
+          "tag_price": 2990,
+          "checkout_price": 1975,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-08",
+          "price": 2250,
+          "tag_price": 2990,
+          "checkout_price": 2250,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-09",
+          "price": 1997,
+          "tag_price": 2990,
+          "checkout_price": 1997,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-10",
+          "price": 2009,
+          "tag_price": 2990,
+          "checkout_price": 2009,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-11",
+          "price": 1810,
+          "tag_price": 2990,
+          "checkout_price": 1810,
+          "sale_event": "11.11 Mega Sale"
+        },
+        {
+          "date": "2026-11-12",
+          "price": 2032,
+          "tag_price": 2990,
+          "checkout_price": 2032,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-13",
+          "price": 2041,
+          "tag_price": 2990,
+          "checkout_price": 2041,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-14",
+          "price": 2047,
+          "tag_price": 2990,
+          "checkout_price": 2047,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-15",
+          "price": 1919,
+          "tag_price": 2990,
+          "checkout_price": 1919,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-11-16",
+          "price": 2053,
+          "tag_price": 2990,
+          "checkout_price": 2053,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-17",
+          "price": 2052,
+          "tag_price": 2990,
+          "checkout_price": 2052,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-18",
+          "price": 2047,
+          "tag_price": 2990,
+          "checkout_price": 2047,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-19",
+          "price": 2041,
+          "tag_price": 2990,
+          "checkout_price": 2041,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-20",
+          "price": 2032,
+          "tag_price": 2990,
+          "checkout_price": 2032,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-21",
+          "price": 2023,
+          "tag_price": 2990,
+          "checkout_price": 2023,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-22",
+          "price": 2012,
+          "tag_price": 2990,
+          "checkout_price": 2012,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-23",
+          "price": 2002,
+          "tag_price": 2990,
+          "checkout_price": 2002,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-24",
+          "price": 1993,
+          "tag_price": 2990,
+          "checkout_price": 1993,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-25",
+          "price": 1985,
+          "tag_price": 2990,
+          "checkout_price": 1985,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-26",
+          "price": 1979,
+          "tag_price": 2990,
+          "checkout_price": 1979,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-27",
+          "price": 1875,
+          "tag_price": 2990,
+          "checkout_price": 1875,
+          "sale_event": "Black Friday"
+        },
+        {
+          "date": "2026-11-28",
+          "price": 1974,
+          "tag_price": 2990,
+          "checkout_price": 1974,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-29",
+          "price": 1975,
+          "tag_price": 2990,
+          "checkout_price": 1975,
+          "sale_event": null
+        },
+        {
+          "date": "2026-11-30",
+          "price": 1919,
+          "tag_price": 2990,
+          "checkout_price": 1919,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-12-01",
+          "price": 1983,
+          "tag_price": 2990,
+          "checkout_price": 1983,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1989,
+          "tag_price": 2990,
+          "checkout_price": 1989,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1996,
+          "tag_price": 2990,
+          "checkout_price": 1996,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-04",
+          "price": 2003,
+          "tag_price": 2990,
+          "checkout_price": 2003,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-05",
+          "price": 2009,
+          "tag_price": 2990,
+          "checkout_price": 2009,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-06",
+          "price": 2014,
+          "tag_price": 2990,
+          "checkout_price": 2014,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-07",
+          "price": 2018,
+          "tag_price": 2990,
+          "checkout_price": 2018,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-08",
+          "price": 2019,
+          "tag_price": 2990,
+          "checkout_price": 2019,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-09",
+          "price": 2018,
+          "tag_price": 2990,
+          "checkout_price": 2018,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-10",
+          "price": 2014,
+          "tag_price": 2990,
+          "checkout_price": 2014,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-11",
+          "price": 2008,
+          "tag_price": 2990,
+          "checkout_price": 2008,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-12",
+          "price": 1832,
+          "tag_price": 2990,
+          "checkout_price": 1832,
+          "sale_event": "12.12 Mega Sale"
+        },
+        {
+          "date": "2026-12-13",
+          "price": 1990,
+          "tag_price": 2990,
+          "checkout_price": 1990,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-14",
+          "price": 1980,
+          "tag_price": 2990,
+          "checkout_price": 1980,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1919,
+          "tag_price": 2990,
+          "checkout_price": 1919,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1959,
+          "tag_price": 2990,
+          "checkout_price": 1959,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1950,
+          "tag_price": 2990,
+          "checkout_price": 1950,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1943,
+          "tag_price": 2990,
+          "checkout_price": 1943,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1938,
+          "tag_price": 2990,
+          "checkout_price": 1938,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1936,
+          "tag_price": 2990,
+          "checkout_price": 1936,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1937,
+          "tag_price": 2990,
+          "checkout_price": 1937,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1940,
+          "tag_price": 2990,
+          "checkout_price": 1940,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1947,
+          "tag_price": 2990,
+          "checkout_price": 1947,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1955,
+          "tag_price": 2990,
+          "checkout_price": 1955,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1965,
+          "tag_price": 2990,
+          "checkout_price": 1965,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1977,
+          "tag_price": 2990,
+          "checkout_price": 1977,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1988,
+          "tag_price": 2990,
+          "checkout_price": 1988,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-28",
+          "price": 2000,
+          "tag_price": 2990,
+          "checkout_price": 2000,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-29",
+          "price": 2010,
+          "tag_price": 2990,
+          "checkout_price": 2010,
+          "sale_event": null
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1919,
+          "tag_price": 2990,
+          "checkout_price": 1919,
+          "sale_event": "Payday Sale"
+        },
+        {
+          "date": "2026-12-31",
+          "price": 1777,
+          "tag_price": 2990,
+          "checkout_price": 1777,
+          "sale_event": "1.1 Sale Eve"
+        }
+      ]
+    }
+  ]
+}
