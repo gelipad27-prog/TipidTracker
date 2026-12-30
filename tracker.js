@@ -509,7 +509,7 @@ async function postToFacebookPage(item, record, proofFilePath) {
     : `🛒 Check Deal Here:\n${dealUrl}` + (siteUrl ? `\n\n📊 Price History:\n${siteUrl}` : '');
 
   const caption =
-    `🔥 PRICE DROP ALERT — ${meta.label}\n` +
+    `🔥 TipidTracker — PRICE DROP ALERT (${meta.label})\n` +
     atlLine +
     `\n${item.name}\n\n` +
     `💰 Current Price: ${formatPhp(record.current_price)}\n` +
@@ -518,7 +518,7 @@ async function postToFacebookPage(item, record, proofFilePath) {
     `📉 All-Time Low: ${formatPhp(record.all_time_low)}\n` +
     `🕒 Checked: ${formatPhReadable()}\n\n` +
     `${linkSection}\n\n` +
-    `${meta.hashtag} #PriceDropPH #BudolFinds`;
+    `${meta.hashtag} #TipidTracker #PriceDropPH #BudolFinds`;
 
   try {
     const form = new FormData();
@@ -748,7 +748,7 @@ async function main() {
   logEvent(
     'general',
     'info',
-    `Starting PH Price Tracker (${args.headed ? 'HEADED' : 'HEADLESS'}) for ${targets.length} item(s). Profile: ${BROWSER_DATA_DIR}`
+    `Starting TipidTracker (${args.headed ? 'HEADED' : 'HEADLESS'}) for ${targets.length} item(s). Profile: ${BROWSER_DATA_DIR}`
   );
 
   let context;

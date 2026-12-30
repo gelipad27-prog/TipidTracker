@@ -1,4 +1,4 @@
-name: Deploy PH Price Tracker to GitHub Pages
+name: Deploy TipidTracker to GitHub Pages
 
 on:
   push:
