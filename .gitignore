@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Secrets & local config
+.env
+
+# Persistent browser profile (contains cookies/login session — never commit!)
+browser-data/
+
+# Local logs & temp files
+logs/
+*.log
+public/data/*.tmp
+public/proofs/*.tmp.png
+
+# OS files
+.DS_Store
+Thumbs.db

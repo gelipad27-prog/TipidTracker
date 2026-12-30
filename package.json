@@ -1,0 +1,17 @@
+{
+  "name": "ph-price-tracker",
+  "version": "1.0.0",
+  "description": "PH Price Tracker for Shopee PH, Lazada PH, and TikTok Shop PH with screenshot proofs, GitHub Pages frontend, and Facebook Page photo alerts.",
+  "main": "tracker.js",
+  "scripts": {
+    "track": "node tracker.js",
+    "track:headed": "node tracker.js --headed",
+    "track:test": "node tracker.js --headed --limit 1",
+    "push": "node push.js",
+    "run:all": "node tracker.js && node push.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "playwright": "^1.51.1"
+  }
+}

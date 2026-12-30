@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PH Price Tracker — Shopee, Lazada &amp; TikTok Shop</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #1b2440;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --shopee: #ee4d2d;
+      --lazada: #2563eb;
+      --tiktok: #fe2c55;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .updated-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .updated-pill strong { color: var(--text); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .stat-value.green { color: var(--green); }
+    .stat-value.amber { color: var(--amber); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #07101f;
+      border-color: transparent;
+    }
+
+    .tab-btn.active[data-platform="shopee"] { background: var(--shopee); color: #fff; }
+    .tab-btn.active[data-platform="lazada"] { background: var(--lazada); color: #fff; }
+    .tab-btn.active[data-platform="tiktok"] { background: var(--tiktok); color: #fff; }
+
+    .filters-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .search-input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      min-width: 180px;
+      flex: 1;
+      max-width: 280px;
+    }
+
+    .toggle-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .card.deal-hit {
+      border-color: rgba(34, 197, 94, 0.45);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.12) inset;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .badge-shopee { background: rgba(238, 77, 45, 0.18); color: #ff8c73; border: 1px solid rgba(238, 77, 45, 0.4); }
+    .badge-lazada { background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(37, 99, 235, 0.45); }
+    .badge-tiktok { background: rgba(254, 44, 85, 0.2); color: #fda4af; border: 1px solid rgba(254, 44, 85, 0.45); }
+    .badge-atl { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.48); }
+    .badge-hit { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-warn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .item-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .current-price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .current-price.hit { color: var(--green); }
+
+    .price-meta {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .price-meta div strong { color: var(--text); }
+
+    .proof-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #090d1a;
+      aspect-ratio: 16 / 9;
+      cursor: zoom-in;
+    }
+
+    .proof-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .proof-box:hover img { transform: scale(1.02); }
+
+    .proof-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(9, 13, 26, 0.82);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(4px);
+    }
+
+    .proof-placeholder {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+      padding: 12px;
+    }
+
+    .chart-wrap {
+      height: 155px;
+      background: rgba(9, 13, 26, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .checked-at {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .deal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 15px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: filter 0.16s ease, transform 0.16s ease;
+    }
+
+    .deal-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .empty-state {
+      text-align: center;
+      padding: 54px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .empty-state h2 { color: var(--text); margin-bottom: 8px; font-size: 1.2rem; }
+
+    /* Proof Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 960px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lightbox-title { font-weight: 700; font-size: 0.96rem; }
+    .lightbox-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .lightbox-img-wrap {
+      background: #050814;
+      max-height: 75vh;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 75vh;
+      display: block;
+    }
+
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .current-price { font-size: 1.4rem; }
+      .filters-right { justify-content: stretch; }
+      .search-input { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>🇵🇭 PH Price Tracker</h1>
+        <p>Live price history &amp; verified screenshot proofs across Shopee PH, Lazada PH &amp; TikTok Shop PH</p>
+      </div>
+      <div class="updated-pill">
+        Last updated: <strong id="lastUpdated">Loading…</strong>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Tracked Items</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Target Deals Hit</div>
+        <div class="stat-value green" id="statHits">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">All-Time Lows</div>
+        <div class="stat-value amber" id="statAtl">0</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" id="platformTabs">
+        <button class="tab-btn active" data-platform="all">All Platforms</button>
+        <button class="tab-btn" data-platform="shopee">Shopee PH</button>
+        <button class="tab-btn" data-platform="lazada">Lazada PH</button>
+        <button class="tab-btn" data-platform="tiktok">TikTok Shop PH</button>
+      </div>
+
+      <div class="filters-right">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search product..." />
+        <button id="dealsOnlyBtn" class="toggle-btn" type="button">🔥 Target Hit Only</button>
+      </div>
+    </section>
+
+    <main id="cardsGrid" class="grid"></main>
+  </div>
+
+  <!-- Proof Screenshot Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Proof Preview">
+    <div class="lightbox-content">
+      <div class="lightbox-header">
+        <div>
+          <div id="lbTitle" class="lightbox-title"></div>
+          <div id="lbSub" class="lightbox-sub"></div>
+        </div>
+        <button id="lbClose" class="close-btn" type="button">✕ Close</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="Screenshot proof" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      items: [],
+      updatedAt: null,
+      platform: 'all',
+      search: '',
+      dealsOnly: false,
+      charts: [],
+    };
+
+    const PLATFORM_LABELS = {
+      shopee: 'Shopee PH',
+      lazada: 'Lazada PH',
+      tiktok: 'TikTok Shop PH',
+    };
+
+    function formatPhp(val) {
+      if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
+      return '₱' + val.toLocaleString('en-PH', {
+        minimumFractionDigits: val % 1 === 0 ? 0 : 2,
+        maximumFractionDigits: 2,
+      });
+    }
+
+    function formatPhDate(iso) {
+      if (!iso) return 'Not yet checked';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return new Intl.DateTimeFormat('en-PH', {
+        timeZone: 'Asia/Manila',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(d) + ' PHT';
+    }
+
+    function formatShortDate(iso) {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return new Intl.DateTimeFormat('en-PH', {
+        timeZone: 'Asia/Manila',
+        month: 'short',
+        day: 'numeric',
+      }).format(d);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function destroyCharts() {
+      for (const c of state.charts) c.destroy();
+      state.charts = [];
+    }
+
+    function renderStats() {
+      const items = state.items;
+      const hits = items.filter((i) => typeof i.current_price === 'number' && i.current_price <= i.target_price).length;
+      const atls = items.filter((i) => i.is_all_time_low && typeof i.current_price === 'number').length;
+
+      document.getElementById('statTotal').textContent = items.length;
+      document.getElementById('statHits').textContent = hits;
+      document.getElementById('statAtl').textContent = atls;
+      document.getElementById('lastUpdated').textContent = state.updatedAt ? formatPhDate(state.updatedAt) : 'Waiting for first run';
+    }
+
+    function openLightbox(item) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lbImg');
+      const cacheBust = item.last_ok_at ? encodeURIComponent(item.last_ok_at) : Date.now();
+      img.src = `${item.proof_image}?t=${cacheBust}`;
+      document.getElementById('lbTitle').textContent = item.name;
+      document.getElementById('lbSub').textContent =
+        `${PLATFORM_LABELS[item.platform] || item.platform} • ${formatPhp(item.current_price)} • Verified ${formatPhDate(item.last_ok_at || item.last_checked)}`;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function renderCardChart(canvas, item) {
+      const history = Array.isArray(item.history) ? item.history : [];
+      if (history.length === 0) return;
+
+      const labels = history.map((h) => formatShortDate(h.timestamp));
+      const prices = history.map((h) => h.price);
+      const targetLine = history.map(() => item.target_price);
+
+      const lineColor =
+        item.platform === 'shopee' ? '#ee4d2d' :
+        item.platform === 'lazada' ? '#3b82f6' : '#fe2c55';
+
+      const chart = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Price',
+              data: prices,
+              borderColor: lineColor,
+              backgroundColor: lineColor + '22',
+              fill: true,
+              tension: 0.25,
+              borderWidth: 2,
+              pointRadius: history.length <= 12 ? 3 : 1.5,
+              pointHoverRadius: 5,
+            },
+            {
+              label: 'Target Price',
+              data: targetLine,
+              borderColor: '#22c55e',
+              borderWidth: 1.5,
+              borderDash: [5, 4],
+              pointRadius: 0,
+              fill: false,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              display: true,
+              labels: { color: '#9aa7c7', boxWidth: 12, font: { size: 11 } },
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${formatPhp(ctx.parsed.y)}`,
+              },
+            },
+          },
+          scales: {
+            x: {
+              ticks: { color: '#9aa7c7', maxTicksLimit: 5, font: { size: 10 } },
+              grid: { display: false },
+            },
+            y: {
+              ticks: {
+                color: '#9aa7c7',
+                font: { size: 10 },
+                callback: (v) => '₱' + Number(v).toLocaleString('en-PH'),
+              },
+              grid: { color: 'rgba(255,255,255,0.06)' },
+            },
+          },
+        },
+      });
+
+      state.charts.push(chart);
+    }
+
+    function renderGrid() {
+      destroyCharts();
+      const grid = document.getElementById('cardsGrid');
+
+      const filtered = state.items.filter((item) => {
+        if (state.platform !== 'all' && item.platform !== state.platform) return false;
+        if (state.dealsOnly && !(typeof item.current_price === 'number' && item.current_price <= item.target_price)) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          if (!(item.name || '').toLowerCase().includes(q) && !(item.platform || '').toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <h2>No tracked items to show yet</h2>
+            <p>${state.items.length === 0
+              ? 'Run <code>node tracker.js --headed --limit 1</code> after adding your products in <code>watchlist.json</code>.'
+              : 'Try switching platform tabs or clearing your search filter.'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = '';
+
+      for (const item of filtered) {
+        const isHit = typeof item.current_price === 'number' && item.current_price <= item.target_price;
+        const isAtl = Boolean(item.is_all_time_low) && typeof item.current_price === 'number';
+        const platformKey = ['shopee', 'lazada', 'tiktok'].includes(item.platform) ? item.platform : 'shopee';
+        const dealUrl = item.affiliate_url || item.url || '#';
+        const cacheBust = item.last_ok_at ? encodeURIComponent(item.last_ok_at) : '1';
+
+        let statusBadge = '';
+        if (item.status === 'skipped_captcha') statusBadge = '<span class="badge badge-warn">CAPTCHA Skipped</span>';
+        else if (item.status === 'skipped_login') statusBadge = '<span class="badge badge-warn">Login Needed</span>';
+        else if (item.status === 'error') statusBadge = '<span class="badge badge-warn">Check Error</span>';
+
+        const card = document.createElement('article');
+        card.className = `card${isHit ? ' deal-hit' : ''}`;
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-${platformKey}">${escapeHtml(PLATFORM_LABELS[platformKey] || item.platform)}</span>
+              ${isHit ? '<span class="badge badge-hit">🎯 Target Hit</span>' : ''}
+              ${isAtl ? '<span class="badge badge-atl">🏆 All-Time Low</span>' : ''}
+              ${statusBadge}
+            </div>
+          </div>
+
+          <h2 class="item-title">${escapeHtml(item.name)}</h2>
+
+          <div class="price-row">
+            <div class="current-price${isHit ? ' hit' : ''}">${formatPhp(item.current_price)}</div>
+            <div class="price-meta">
+              <div>Target: <strong>${formatPhp(item.target_price)}</strong></div>
+              <div>All-Time Low: <strong>${formatPhp(item.all_time_low)}</strong></div>
+            </div>
+          </div>
+
+          <div class="proof-box" data-proof="1">
+            ${item.proof_image
+              ? `<img src="${escapeHtml(item.proof_image)}?t=${cacheBust}" alt="Screenshot proof for ${escapeHtml(item.name)}" loading="lazy" />
+                 <span class="proof-tag">🔍 Click to inspect proof</span>`
+              : `<div class="proof-placeholder">No screenshot proof captured yet</div>`}
+          </div>
+
+          <div class="chart-wrap">
+            <canvas></canvas>
+          </div>
+
+          <div class="card-footer">
+            <div class="checked-at">Checked: ${formatPhDate(item.last_checked)}</div>
+            <a class="deal-btn" href="${escapeHtml(dealUrl)}" target="_blank" rel="noopener noreferrer sponsored">
+              Check Deal ↗
+            </a>
+          </div>
+        `;
+
+        if (item.proof_image) {
+          card.querySelector('[data-proof="1"]').addEventListener('click', () => openLightbox(item));
+        }
+
+        grid.appendChild(card);
+
+        const canvas = card.querySelector('canvas');
+        renderCardChart(canvas, item);
+      }
+    }
+
+    async function loadPrices() {
+      try {
+        const res = await fetch(`data/prices.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        state.items = Array.isArray(data.items) ? data.items : [];
+        state.updatedAt = data.updated_at || null;
+      } catch (err) {
+        console.error('Failed to load prices.json:', err);
+        state.items = [];
+      }
+      renderStats();
+      renderGrid();
+    }
+
+    document.getElementById('platformTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.platform = btn.dataset.platform;
+      renderGrid();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value.trim();
+      renderGrid();
+    });
+
+    document.getElementById('dealsOnlyBtn').addEventListener('click', (e) => {
+      state.dealsOnly = !state.dealsOnly;
+      e.currentTarget.classList.toggle('active', state.dealsOnly);
+      renderGrid();
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    loadPrices();
+  </script>
+</body>
+</html>
