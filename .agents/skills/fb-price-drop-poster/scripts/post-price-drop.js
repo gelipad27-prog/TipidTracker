@@ -11,9 +11,9 @@ const FB_POSTS_LOG = path.join(LOGS_DIR, 'fb-posts.log');
 const PRICES_PATH = path.join(ROOT_DIR, 'public', 'data', 'prices.json');
 
 const PLATFORM_META = {
-  shopee: { label: 'Shopee PH', hashtag: '#ShopeePH' },
-  lazada: { label: 'Lazada PH', hashtag: '#LazadaPH' },
-  tiktok: { label: 'TikTok Shop PH', hashtag: '#TikTokShopPH' },
+  shopee: { label: 'Shopee PH', emoji: '🟠', hashtag: '#ShopeePH' },
+  lazada: { label: 'Lazada PH', emoji: '🔵', hashtag: '#LazadaPH' },
+  tiktok: { label: 'TikTok Shop PH', emoji: '⚫', hashtag: '#TikTokShopPH' },
 };
 
 function getPhIso(date = new Date()) {
@@ -103,15 +103,65 @@ function evaluatePriceDrop(record) {
   };
 }
 
+function buildCompareLinksBlock(item, record, siteUrl) {
+  const activePlatform = (item.platform || '').toLowerCase();
+  const compare = item.compare_links || record.compare_links || null;
+  const lines = [];
+
+  if (compare && (compare.shopee || compare.lazada || compare.tiktok)) {
+    // Look up sibling tracked prices if they share a group_id in prices.json
+    const siblingPrices = {};
+    const groupId = item.group_id || record.group_id;
+    if (groupId && fs.existsSync(PRICES_PATH)) {
+      try {
+        const pricesData = JSON.parse(fs.readFileSync(PRICES_PATH, 'utf8'));
+        for (const p of pricesData.items || []) {
+          if (p.group_id === groupId && typeof p.current_price === 'number') {
+            siblingPrices[p.platform] = p.current_price;
+          }
+        }
+      } catch (_) {
+        // ignore read errors
+      }
+    }
+    if (typeof record.current_price === 'number') {
+      siblingPrices[activePlatform] = record.current_price;
+    }
+
+    lines.push('🛒 Compare presyo sa 3 apps (pili ka kung saan pinakamura):');
+    for (const key of ['shopee', 'lazada', 'tiktok']) {
+      const link = compare[key] || (key === activePlatform ? item.affiliate_url || item.url : null);
+      if (!link) continue;
+      const pm = PLATFORM_META[key];
+      const livePrice = siblingPrices[key];
+      const tag =
+        key === activePlatform && typeof livePrice === 'number'
+          ? ` (${formatPhp(livePrice)} ✅ Verified)`
+          : typeof livePrice === 'number'
+          ? ` (${formatPhp(livePrice)})`
+          : '';
+      lines.push(`${pm.emoji} ${pm.label}${tag}: ${link}`);
+    }
+  } else {
+    const dealUrl = item.affiliate_url || item.url;
+    lines.push(`🛒 Check Deal dito: ${dealUrl}`);
+  }
+
+  if (siteUrl) {
+    lines.push(`📊 Price history & proofs: ${siteUrl}`);
+  }
+  return lines;
+}
+
 /**
  * Builds a natural, human-sounding Taglish caption per .agents/skills/humanizer/SKILL.md
  */
 function buildTaglishCaption(item, record, options = {}) {
   const meta = PLATFORM_META[(item.platform || '').toLowerCase()] || {
     label: item.platform || 'PH Shop',
+    emoji: '🛒',
     hashtag: '#TipidTracker',
   };
-  const dealUrl = item.affiliate_url || item.url;
   const siteUrl = (options.siteUrl ?? process.env.SITE_URL ?? '').trim();
   const linkInComment =
     typeof options.linkInComment === 'boolean'
@@ -138,7 +188,7 @@ function buildTaglishCaption(item, record, options = {}) {
     hook,
     '',
     `${item.name}`,
-    `• Presyo ngayon: ${currentStr}`,
+    `• Presyo ngayon (${meta.label}): ${currentStr}`,
   ];
 
   if (prev && prev > record.current_price) {
@@ -154,12 +204,9 @@ function buildTaglishCaption(item, record, options = {}) {
   lines.push('');
 
   if (linkInComment) {
-    lines.push('👇 Check Deal link nasa first comment!');
+    lines.push('👇 Compare links (Shopee / Lazada / TikTok Shop) nasa first comment!');
   } else {
-    lines.push(`🛒 Check Deal dito: ${dealUrl}`);
-    if (siteUrl) {
-      lines.push(`📊 Price history & proofs: ${siteUrl}`);
-    }
+    lines.push(...buildCompareLinksBlock(item, record, siteUrl));
   }
 
   lines.push('');
@@ -260,11 +307,8 @@ async function postPhotoToFacebookPage(item, record, proofFilePath, options = {}
     let commentId = null;
     let commentError = null;
     if (linkInComment && postId) {
-      const dealUrl = item.affiliate_url || item.url;
       const siteUrl = (process.env.SITE_URL || '').trim();
-      const commentMsg =
-        `🛒 Check Deal dito:\n${dealUrl}` +
-        (siteUrl ? `\n\n📊 Price history & proofs:\n${siteUrl}` : '');
+      const commentMsg = buildCompareLinksBlock(item, record, siteUrl).join('\n');
 
       const cResp = await fetch(
         `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(postId)}/comments`,

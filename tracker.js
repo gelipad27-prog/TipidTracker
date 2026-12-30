@@ -525,10 +525,12 @@ async function processItem(page, item, existingRecord, runOpts) {
 
   const record = {
     id: item.id,
+    group_id: item.group_id || null,
     name: item.name,
     platform,
     url: item.url,
     affiliate_url: item.affiliate_url || item.url,
+    compare_links: item.compare_links || null,
     target_price: Number(item.target_price),
     currency: 'PHP',
     current_price: existingRecord ? existingRecord.current_price : null,

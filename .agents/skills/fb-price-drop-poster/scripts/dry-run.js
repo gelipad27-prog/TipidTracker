@@ -158,10 +158,16 @@ async function main() {
   // 7. Simulated verified price drop + Taglish caption + Graph API /photos payload preview
   const sampleItem = {
     id: 'shopee-poco-x8-dryrun',
+    group_id: 'poco-x8-5g',
     name: 'POCO X8 5G (8GB+256GB) Official Global Version',
     platform: 'shopee',
     url: 'https://shopee.ph/poco-x8-5g-official',
     affiliate_url: 'https://s.shopee.ph/tipidtracker-pocox8',
+    compare_links: {
+      shopee: 'https://s.shopee.ph/tipidtracker-pocox8',
+      lazada: 'https://s.lazada.com.ph/s.tipidtracker-pocox8',
+      tiktok: 'https://vt.tiktok.com/tipidtracker-pocox8/',
+    },
     target_price: 13999,
   };
   const sampleRecord = {

@@ -1,60 +1,96 @@
 [
   {
     "id": "shopee-orashare-oh10",
+    "group_id": "orashare-oh10",
     "name": "Orashare OH10 10000mAh Power Bank Built-in Cable PD20W",
     "platform": "shopee",
     "url": "https://shopee.ph/Orashare-OH10-Power-Bank-Built-in-Cable-PD20W-Fast-Charging-Powerbank-Original-10000mAh-i.264015657.18223982756",
     "affiliate_url": "https://shopee.ph/Orashare-OH10-Power-Bank-Built-in-Cable-PD20W-Fast-Charging-Powerbank-Original-10000mAh-i.264015657.18223982756",
+    "compare_links": {
+      "shopee": "https://shopee.ph/Orashare-OH10-Power-Bank-Built-in-Cable-PD20W-Fast-Charging-Powerbank-Original-10000mAh-i.264015657.18223982756",
+      "lazada": "https://www.lazada.com.ph/catalog/?q=Orashare+OH10+10000mAh+Power+Bank",
+      "tiktok": "https://shop.tiktok.com/ph/k/orashareph"
+    },
     "target_price": 650,
     "selector_hint": "",
     "enabled": true
   },
   {
     "id": "shopee-orashare-pcm14",
+    "group_id": "orashare-pcm14",
     "name": "Orashare PCM14 10000mAh Fast Charging Powerbank 22.5W",
     "platform": "shopee",
     "url": "https://shopee.ph/Orashare-PCM14-10000mAh-Portable-Powerbank-Built-in-Cable-22.5W-Fast-Charging-LED-Display-Compact-i.887265792.27444854169",
     "affiliate_url": "https://shopee.ph/Orashare-PCM14-10000mAh-Portable-Powerbank-Built-in-Cable-22.5W-Fast-Charging-LED-Display-Compact-i.887265792.27444854169",
+    "compare_links": {
+      "shopee": "https://shopee.ph/Orashare-PCM14-10000mAh-Portable-Powerbank-Built-in-Cable-22.5W-Fast-Charging-LED-Display-Compact-i.887265792.27444854169",
+      "lazada": "https://www.lazada.com.ph/catalog/?q=Orashare+PCM14+10000mAh+Powerbank",
+      "tiktok": "https://shop.tiktok.com/ph/k/10000-mah-powerbank-orashare"
+    },
     "target_price": 700,
     "selector_hint": "",
     "enabled": true
   },
   {
     "id": "lazada-philips-qi2",
+    "group_id": "philips-qi2-10000",
     "name": "Philips 10000mAh 15W Qi2 Magnetic Wireless Powerbank",
     "platform": "lazada",
     "url": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
     "affiliate_url": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+    "compare_links": {
+      "shopee": "https://shopee.ph/search?keyword=Philips%2010000mAh%2015W%20Qi2%20Magnetic%20Wireless%20Powerbank",
+      "lazada": "https://www.lazada.com.ph/products/philips-10000mah-15w-magnetic-wireless-powerbank-qi2-usb-c-to-c-fast-charging-portable-wireless-charger-for-iphone-android-airpods-proairpods-and-apple-watch-mobile-accessories-wireless-chargers-i5308894206.html",
+      "tiktok": "https://shop.tiktok.com/ph/k/philips-magnetic-wireless-powerbank"
+    },
     "target_price": 2800,
     "selector_hint": "",
     "enabled": true
   },
   {
     "id": "lazada-denon-earbuds",
+    "group_id": "denon-ah-c840ncw",
     "name": "Denon AH-C840NCW True Wireless ANC Earbuds",
     "platform": "lazada",
     "url": "https://www.lazada.com.ph/products/denon-ah-c840ncw-true-wireless-earbuds-with-adaptive-active-noise-cancelling-12mm-drivers-bluetooth-53-le-audio-auracast-multipoint-35hr-battery-wireless-charging-ipx4-sweatproof-earphones-with-mic-ahc840ncw-white-i5068766225-s29819730675.html",
     "affiliate_url": "https://www.lazada.com.ph/products/denon-ah-c840ncw-true-wireless-earbuds-with-adaptive-active-noise-cancelling-12mm-drivers-bluetooth-53-le-audio-auracast-multipoint-35hr-battery-wireless-charging-ipx4-sweatproof-earphones-with-mic-ahc840ncw-white-i5068766225-s29819730675.html",
+    "compare_links": {
+      "shopee": "https://shopee.ph/search?keyword=Denon%20AH-C840NCW%20Earbuds",
+      "lazada": "https://www.lazada.com.ph/products/denon-ah-c840ncw-true-wireless-earbuds-with-adaptive-active-noise-cancelling-12mm-drivers-bluetooth-53-le-audio-auracast-multipoint-35hr-battery-wireless-charging-ipx4-sweatproof-earphones-with-mic-ahc840ncw-white-i5068766225-s29819730675.html",
+      "tiktok": "https://shop.tiktok.com/ph/k/denon-earbuds"
+    },
     "target_price": 8000,
     "selector_hint": "",
     "enabled": true
   },
   {
     "id": "tiktok-hoco-earbuds",
+    "group_id": "hoco-type-c-earbuds",
     "name": "HOCO Wired Type-C Earbuds (TikTok Shop)",
     "platform": "tiktok",
     "url": "https://shop.tiktok.com/view/product/1729685927901236036",
     "affiliate_url": "https://shop.tiktok.com/view/product/1729685927901236036",
+    "compare_links": {
+      "shopee": "https://shopee.ph/search?keyword=HOCO%20Wired%20Type-C%20Earbuds",
+      "lazada": "https://www.lazada.com.ph/catalog/?q=HOCO+Wired+Type-C+Earbuds",
+      "tiktok": "https://shop.tiktok.com/view/product/1729685927901236036"
+    },
     "target_price": 250,
     "selector_hint": "",
     "enabled": true
   },
   {
     "id": "tiktok-roseselsa-anc",
+    "group_id": "roseselsa-ceramics-ultra",
     "name": "Roseselsa Ceramics Ultra ANC Wireless Earbuds (TikTok Shop)",
     "platform": "tiktok",
     "url": "https://shop.tiktok.com/view/product/1732503275455549689",
     "affiliate_url": "https://shop.tiktok.com/view/product/1732503275455549689",
+    "compare_links": {
+      "shopee": "https://shopee.ph/search?keyword=Roseselsa%20Ceramics%20Ultra%20ANC",
+      "lazada": "https://www.lazada.com.ph/catalog/?q=Roseselsa+Ceramics+Ultra+ANC",
+      "tiktok": "https://shop.tiktok.com/view/product/1732503275455549689"
+    },
     "target_price": 1800,
     "selector_hint": "",
     "enabled": true
