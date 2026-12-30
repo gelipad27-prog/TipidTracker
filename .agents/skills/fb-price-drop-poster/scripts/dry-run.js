@@ -170,12 +170,18 @@ async function main() {
     },
     target_price: 13999,
   };
+  const nowMs = Date.now();
   const sampleRecord = {
     ...sampleItem,
     current_price: 12990,
     previous_price: 14990,
     all_time_low: 12990,
     is_all_time_low: true,
+    history: [
+      { timestamp: new Date(nowMs - 14 * 86400000).toISOString(), price: 15290 },
+      { timestamp: new Date(nowMs - 7 * 86400000).toISOString(), price: 14990 },
+      { timestamp: new Date(nowMs).toISOString(), price: 12990 },
+    ],
   };
   const dropEval = evaluatePriceDrop(sampleRecord);
   const dryResult = await postPhotoToFacebookPage(

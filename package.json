@@ -5,6 +5,7 @@
   "main": "tracker.js",
   "scripts": {
     "track": "node tracker.js",
+    "track:sale": "node tracker.js --sale-mode --force",
     "track:headed": "node tracker.js --headed",
     "track:test": "node tracker.js --headed --limit 1",
     "dry-run": "node .agents/skills/fb-price-drop-poster/scripts/dry-run.js",

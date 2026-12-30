@@ -66,29 +66,100 @@ function appendFbPostLog(entry) {
   return record;
 }
 
+function getPhDateParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Manila',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return {
+    year: Number(map.year),
+    month: Number(map.month),
+    day: Number(map.day),
+    hour: map.hour === '24' ? 0 : Number(map.hour),
+    iso: `${map.year}-${map.month}-${map.day}T${map.hour === '24' ? '00' : map.hour}:${map.minute}:${map.second}+08:00`,
+  };
+}
+
 /**
- * Evaluates whether a newly scraped price qualifies as a verified price drop.
+ * Detects PH Mega Sales (1.1, 2.2 .. 12.12 + eve) and Sweldo / Payday Sales (14-16, 29-31).
  */
-function evaluatePriceDrop(record) {
+function getSaleEventInfo(date = new Date()) {
+  const { month, day } = getPhDateParts(date);
+
+  // Double-digit sales (1.1, 2.2, ..., 12.12) + eve teaser (e.g. Dec 31 -> 1.1 Sale)
+  if (month === day) {
+    return { isSaleDay: true, type: 'double_digit', label: `${month}.${day} Mega Sale` };
+  }
+  if (month === 12 && day === 31) {
+    return { isSaleDay: true, type: 'double_digit_eve', label: '1.1 Sale Eve' };
+  }
+  if (day === month - 1 && month >= 2) {
+    return { isSaleDay: true, type: 'double_digit_eve', label: `${month}.${month} Sale Eve` };
+  }
+  if (day === month + 1 && month <= 12) {
+    return { isSaleDay: true, type: 'double_digit_ext', label: `${month}.${month} Sale Extended` };
+  }
+
+  // PH Payday / Sweldo Sale windows (14-16 and 29-31)
+  if ((day >= 14 && day <= 16) || day >= 29) {
+    return { isSaleDay: true, type: 'sweldo', label: 'Sweldo / Payday Sale' };
+  }
+
+  return { isSaleDay: false, type: 'normal', label: null };
+}
+
+/**
+ * Evaluates whether a newly scraped price qualifies as a REAL verified price drop
+ * (checks target_price, previous_price, all_time_low, and 30-day historical average to avoid fake sales).
+ */
+function evaluatePriceDrop(record, options = {}) {
   const current = Number(record.current_price);
   const target = Number(record.target_price);
   const prev = typeof record.previous_price === 'number' ? record.previous_price : null;
   const atl = typeof record.all_time_low === 'number' ? record.all_time_low : null;
+  const flashDropPctThreshold = Number(options.flashDropPercent ?? process.env.FLASH_DROP_PERCENT) || 10;
 
   if (!Number.isFinite(current)) {
     return { isDrop: false, reason: 'No valid current price' };
   }
 
+  // Compute 30-day historical average from history[] to verify if sale is genuine
+  const history = Array.isArray(record.history) ? record.history : [];
+  const cutoffMs = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const recentPrices = history
+    .filter((h) => h && typeof h.price === 'number' && Date.parse(h.timestamp) >= cutoffMs)
+    .map((h) => h.price);
+  const avg30d =
+    recentPrices.length >= 2
+      ? Number((recentPrices.reduce((s, p) => s + p, 0) / recentPrices.length).toFixed(2))
+      : null;
+  const pctBelowAvg = avg30d && avg30d > 0 ? Number((((avg30d - current) / avg30d) * 100).toFixed(1)) : 0;
+
   const hitTarget = Number.isFinite(target) && current <= target;
   const beatPrevious = prev !== null && current < prev;
+  const pctDropVsPrev = prev && prev > 0 ? Number((((prev - current) / prev) * 100).toFixed(1)) : 0;
+  const isFlashDrop = beatPrevious && pctDropVsPrev >= flashDropPctThreshold;
   const hitAllTimeLow = atl !== null && current <= atl;
+  const isRealSaleVsAvg = avg30d !== null && pctBelowAvg >= flashDropPctThreshold;
 
-  if (hitTarget || (beatPrevious && hitAllTimeLow)) {
+  if (hitTarget || isFlashDrop || (beatPrevious && hitAllTimeLow) || isRealSaleVsAvg) {
     return {
       isDrop: true,
       hitTarget,
       beatPrevious,
+      isFlashDrop,
       hitAllTimeLow,
+      isRealSaleVsAvg,
+      avg30d,
+      pctBelowAvg,
+      pctDropVsPrev,
       savedVsPrev: beatPrevious ? prev - current : 0,
       savedVsTarget: hitTarget ? target - current : 0,
     };
@@ -98,7 +169,10 @@ function evaluatePriceDrop(record) {
     isDrop: false,
     hitTarget,
     beatPrevious,
+    isFlashDrop,
     hitAllTimeLow,
+    avg30d,
+    pctBelowAvg,
     reason: `Current ${formatPhp(current)} is above target ${formatPhp(target)}`,
   };
 }
@@ -172,9 +246,15 @@ function buildTaglishCaption(item, record, options = {}) {
   const prev = typeof record.previous_price === 'number' ? record.previous_price : null;
   const atl = typeof record.all_time_low === 'number' ? record.all_time_low : record.current_price;
   const isAtl = Boolean(record.is_all_time_low) || record.current_price <= atl;
+  const saleInfo = options.saleInfo || getSaleEventInfo();
+  const dropInfo = options.dropInfo || evaluatePriceDrop(record);
 
   let hook;
-  if (isAtl && prev && prev > record.current_price) {
+  if (saleInfo.isSaleDay && isAtl) {
+    hook = `${saleInfo.label} legit check — bagong All-Time Low sa ${meta.label} ngayon! 🔥`;
+  } else if (saleInfo.isSaleDay && prev && prev > record.current_price) {
+    hook = `${saleInfo.label} alert — totoong bumaba presyo nito sa ${meta.label} ngayon! 📉`;
+  } else if (isAtl && prev && prev > record.current_price) {
     hook = `Heads up mga ka-tipid — bagong All-Time Low sa ${meta.label} ngayon! 📉`;
   } else if (isAtl) {
     hook = `Sulit check sa ${meta.label} — All-Time Low na presyo ngayon. 👀`;
@@ -193,7 +273,11 @@ function buildTaglishCaption(item, record, options = {}) {
 
   if (prev && prev > record.current_price) {
     const diff = prev - record.current_price;
-    lines.push(`• Dati: ${formatPhp(prev)} (tipid ka ng ${formatPhp(diff)})`);
+    const pct = dropInfo.pctDropVsPrev ? ` (-${dropInfo.pctDropVsPrev}%)` : '';
+    lines.push(`• Dati: ${formatPhp(prev)} — tipid ka ng ${formatPhp(diff)}${pct}`);
+  }
+  if (dropInfo.avg30d && dropInfo.pctBelowAvg >= 5) {
+    lines.push(`• 30-day average: ${formatPhp(dropInfo.avg30d)} (mas mababa ng ${dropInfo.pctBelowAvg}% — legit sale!)`);
   }
   if (typeof item.target_price === 'number' && Number.isFinite(item.target_price)) {
     lines.push(`• Target price: ${formatPhp(item.target_price)} | Historical low: ${formatPhp(atl)}`);
@@ -428,6 +512,7 @@ if (require.main === module) {
 module.exports = {
   buildTaglishCaption,
   evaluatePriceDrop,
+  getSaleEventInfo,
   postPhotoToFacebookPage,
   appendFbPostLog,
 };

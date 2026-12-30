@@ -12,7 +12,7 @@ if not exist "logs" mkdir "logs"
 echo ============================================================ >> "logs\scheduler.log"
 echo [%date% %time%] Starting PH Price Tracker run >> "logs\scheduler.log"
 
-node tracker.js >> "logs\scheduler.log" 2>&1
+node tracker.js --scheduled >> "logs\scheduler.log" 2>&1
 set "TRACK_EXIT=%ERRORLEVEL%"
 echo [%date% %time%] tracker.js exited with code !TRACK_EXIT! >> "logs\scheduler.log"
 

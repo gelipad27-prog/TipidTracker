@@ -5,8 +5,13 @@ require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
+const { execFile } = require('child_process');
 const { chromium } = require('playwright');
-const { postPhotoToFacebookPage } = require('./.agents/skills/fb-price-drop-poster/scripts/post-price-drop');
+const {
+  evaluatePriceDrop,
+  getSaleEventInfo,
+  postPhotoToFacebookPage,
+} = require('./.agents/skills/fb-price-drop-poster/scripts/post-price-drop');
 
 const ROOT_DIR = __dirname;
 const WATCHLIST_PATH = path.join(ROOT_DIR, 'watchlist.json');
@@ -18,7 +23,11 @@ const LOGS_DIR = path.join(ROOT_DIR, 'logs');
 const MIN_DELAY_MS = Math.max(0, Number(process.env.MIN_DELAY_MS) || 15000);
 const MAX_DELAY_MS = Math.max(MIN_DELAY_MS, Number(process.env.MAX_DELAY_MS) || 45000);
 const ALERT_COOLDOWN_HOURS = Number(process.env.ALERT_COOLDOWN_HOURS) || 12;
+const SALE_DAY_COOLDOWN_HOURS = Number(process.env.SALE_DAY_COOLDOWN_HOURS) || 2;
+const MAX_FB_POSTS_PER_RUN = Math.max(1, Number(process.env.MAX_FB_POSTS_PER_RUN) || 5);
+const WINDOWS_DESKTOP_ALERT = String(process.env.WINDOWS_DESKTOP_ALERT || 'true').toLowerCase() === 'true';
 const BROWSER_DATA_DIR = path.resolve(ROOT_DIR, process.env.BROWSER_DATA_DIR || './browser-data');
+const SALE_ALERTS_LOG = path.join(LOGS_DIR, 'sale-alerts.log');
 
 const PLATFORM_META = {
   shopee: { label: 'Shopee PH', color: '#ee4d2d', hashtag: '#ShopeePH' },
@@ -65,6 +74,9 @@ function parseCliArgs(argv) {
     noDelay: false,
     dryRun: false,
     withVideo: false,
+    saleMode: false,
+    scheduled: false,
+    force: false,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -74,11 +86,56 @@ function parseCliArgs(argv) {
     else if (arg === '--no-delay') args.noDelay = true;
     else if (arg === '--dry-run') args.dryRun = true;
     else if (arg === '--with-video') args.withVideo = true;
+    else if (arg === '--sale-mode') args.saleMode = true;
+    else if (arg === '--scheduled') args.scheduled = true;
+    else if (arg === '--force') args.force = true;
     else if (arg === '--item' && argv[i + 1]) args.item = argv[++i];
     else if (arg === '--platform' && argv[i + 1]) args.platform = argv[++i].toLowerCase();
     else if (arg === '--limit' && argv[i + 1]) args.limit = Math.max(1, parseInt(argv[++i], 10) || 1);
   }
   return args;
+}
+
+function sendWindowsDesktopAlert(title, message) {
+  if (!WINDOWS_DESKTOP_ALERT || process.platform !== 'win32') return;
+  const safeTitle = String(title || 'TipidTracker Sale Alert').replace(/'/g, "''").slice(0, 80);
+  const safeMsg = String(message || '').replace(/'/g, "''").slice(0, 200);
+  const psScript = `Add-Type -AssemblyName System.Windows.Forms; $n = New-Object System.Windows.Forms.NotifyIcon; $n.Icon = [System.Drawing.SystemIcons]::Information; $n.Visible = $true; $n.ShowBalloonTip(7000, '${safeTitle}', '${safeMsg}', [System.Windows.Forms.ToolTipIcon]::Info); Start-Sleep -Seconds 8; $n.Dispose()`;
+  try {
+    const child = execFile('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', psScript], {
+      windowsHide: true,
+    });
+    child.unref();
+  } catch (_) {
+    // Non-fatal: desktop notification is best-effort
+  }
+}
+
+function logRealSaleAlert(item, record, dropInfo, saleInfo) {
+  const entry = {
+    timestamp: getPhTimestampIso(),
+    sale_event: saleInfo.label || 'Normal Day',
+    item_id: item.id,
+    name: item.name,
+    platform: item.platform,
+    current_price: record.current_price,
+    previous_price: record.previous_price,
+    all_time_low: record.all_time_low,
+    avg_30d: dropInfo.avg30d || null,
+    pct_below_avg: dropInfo.pctBelowAvg || 0,
+    is_flash_drop: Boolean(dropInfo.isFlashDrop),
+    hit_target: Boolean(dropInfo.hitTarget),
+  };
+  try {
+    fs.appendFileSync(SALE_ALERTS_LOG, JSON.stringify(entry) + '\n', 'utf8');
+  } catch (_) {
+    // ignore
+  }
+  const badge = saleInfo.isSaleDay ? `[${saleInfo.label}]` : '[REAL SALE]';
+  sendWindowsDesktopAlert(
+    `TipidTracker ${badge}`,
+    `${item.name} -> ${formatPhp(record.current_price)} (${item.platform.toUpperCase()})`
+  );
 }
 
 function ensureDirectories() {
@@ -475,13 +532,13 @@ async function captureCroppedProof(page, itemId, priceBox) {
   return `proofs/${itemId}.png`;
 }
 
-function shouldPostFacebookAlert(record, currentPrice, targetPrice) {
-  if (typeof currentPrice !== 'number' || typeof targetPrice !== 'number') return false;
-  if (currentPrice > targetPrice) return false;
+function shouldPostFacebookAlert(record, dropInfo, isSaleMode) {
+  if (!dropInfo || !dropInfo.isDrop) return false;
+  const currentPrice = record.current_price;
 
   if (!record.last_alerted_at) return true;
 
-  // Always post if price dropped even lower than the last posted price
+  // Always post immediately if price dropped even lower than the last posted price
   if (typeof record.last_alerted_price === 'number' && currentPrice < record.last_alerted_price) {
     return true;
   }
@@ -489,7 +546,9 @@ function shouldPostFacebookAlert(record, currentPrice, targetPrice) {
   const lastAlertMs = Date.parse(record.last_alerted_at);
   if (!Number.isFinite(lastAlertMs)) return true;
 
-  const cooldownMs = ALERT_COOLDOWN_HOURS * 60 * 60 * 1000;
+  // Shorter cooldown during Sweldo / 1.1 / 2.2 Sale Days (default 2h vs 12h normal)
+  const cooldownHours = isSaleMode ? SALE_DAY_COOLDOWN_HOURS : ALERT_COOLDOWN_HOURS;
+  const cooldownMs = cooldownHours * 60 * 60 * 1000;
   return Date.now() - lastAlertMs >= cooldownMs;
 }
 
@@ -625,11 +684,29 @@ async function processItem(page, item, existingRecord, runOpts) {
       )} selector="${extracted.selector}" proof=${proofRelPath}`
     );
 
-    if (shouldPostFacebookAlert(record, newPrice, record.target_price)) {
-      const posted = await postToFacebookPage(item, record, proofAbsPath, runOpts);
-      if (posted) {
-        record.last_alerted_at = checkedAt;
-        record.last_alerted_price = newPrice;
+    const dropInfo = evaluatePriceDrop(record);
+    if (dropInfo.isDrop) {
+      logRealSaleAlert(item, record, dropInfo, runOpts.saleInfo);
+    }
+
+    if (shouldPostFacebookAlert(record, dropInfo, runOpts.isSaleMode)) {
+      if (runOpts.fbPostsSentThisRun >= MAX_FB_POSTS_PER_RUN) {
+        logEvent(
+          platform,
+          'warn',
+          `Safe rate-limit cap reached (${MAX_FB_POSTS_PER_RUN} FB posts/run) — deferring ${item.id} to next cycle so Natz N Gelz stays safe from Meta spam filters.`
+        );
+      } else {
+        if (runOpts.fbPostsSentThisRun > 0 && !runOpts.dryRun) {
+          // Polite 15s spacing between consecutive FB posts during Sale bursts
+          await sleep(15000);
+        }
+        const posted = await postToFacebookPage(item, record, proofAbsPath, runOpts);
+        if (posted) {
+          record.last_alerted_at = checkedAt;
+          record.last_alerted_price = newPrice;
+          runOpts.fbPostsSentThisRun++;
+        }
       }
     }
 
@@ -683,6 +760,31 @@ async function main() {
   }
 
   const existingData = readJsonSafe(PRICES_PATH, { updated_at: null, timezone: 'Asia/Manila', items: [] });
+  const saleInfo = getSaleEventInfo();
+  const isSaleMode = Boolean(args.saleMode || saleInfo.isSaleDay);
+
+  // Smart adaptive scheduler cadence:
+  // Task Scheduler runs every 2 hours; on Sale Days (1.1, 2.2, Sweldo) it runs every 2h,
+  // while on Normal Days it politely skips until 5.5h have passed since the last run.
+  if (args.scheduled && !isSaleMode && !args.force && existingData.updated_at) {
+    const hoursSinceLast = (Date.now() - Date.parse(existingData.updated_at)) / (60 * 60 * 1000);
+    if (Number.isFinite(hoursSinceLast) && hoursSinceLast < 5.5) {
+      logEvent(
+        'general',
+        'info',
+        `Normal day cadence: last run was ${hoursSinceLast.toFixed(1)}h ago (<5.5h). Skipping until next 6h window (auto-switches to 2h turbo on Sweldo & double-digit sales).`
+      );
+      return;
+    }
+  }
+
+  const runOpts = {
+    ...args,
+    saleInfo,
+    isSaleMode,
+    fbPostsSentThisRun: 0,
+  };
+
   const recordMap = new Map();
   for (const rec of existingData.items || []) {
     if (rec && rec.id) recordMap.set(rec.id, rec);
@@ -691,7 +793,7 @@ async function main() {
   logEvent(
     'general',
     'info',
-    `Starting TipidTracker (${args.headed ? 'HEADED' : 'HEADLESS'}) for ${targets.length} item(s). Profile: ${BROWSER_DATA_DIR}`
+    `Starting TipidTracker (${args.headed ? 'HEADED' : 'HEADLESS'}${isSaleMode ? ` | SALE TURBO: ${saleInfo.label || 'Manual'}` : ''}) for ${targets.length} item(s). Profile: ${BROWSER_DATA_DIR}`
   );
 
   let context;
@@ -715,7 +817,7 @@ async function main() {
         await sleep(delay);
       }
 
-      const updatedRecord = await processItem(page, item, recordMap.get(item.id), args);
+      const updatedRecord = await processItem(page, item, recordMap.get(item.id), runOpts);
       recordMap.set(item.id, updatedRecord);
 
       // Atomic write after every item so progress is never lost
