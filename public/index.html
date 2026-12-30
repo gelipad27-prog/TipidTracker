@@ -1,147 +1,576 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TipidTracker — Shopee PH, Lazada PH &amp; TikTok Shop PH</title>
+  <title>TipidTracker — #1 PH Verified Price Intelligence (Shopee, Lazada &amp; TikTok Shop)</title>
+  <meta name="description" content="Real-time verified Philippine Peso price tracking, cropped screenshot proofs, historical lows, and 3-app price comparison across Shopee PH, Lazada PH, and TikTok Shop PH." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #131a2e;
-      --surface-2: #1b2440;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f3f6ff;
-      --muted: #9aa7c7;
+    /* ==========================================================================
+       DESIGN TOKENS — DARK MODE (DEFAULT) & BRIGHT/LIGHT MODE
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg: #050811;
+      --bg-elevated: #0c1222;
+      --surface: rgba(16, 23, 42, 0.78);
+      --surface-solid: #10172a;
+      --surface-2: rgba(27, 37, 65, 0.72);
+      --surface-hover: rgba(30, 41, 74, 0.92);
+      --nav-bg: rgba(5, 8, 17, 0.78);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #8b9bb8;
       --accent: #38bdf8;
-      --green: #22c55e;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.22);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --green-text: #6ee7b7;
       --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-text: #fcd34d;
       --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --red-text: #fca5a5;
       --shopee: #ee4d2d;
       --lazada: #2563eb;
       --tiktok: #fe2c55;
-      --radius: 16px;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+      --chart-grid: rgba(148, 163, 184, 0.1);
+      --chart-tick: #94a3b8;
+      --proof-bg: #070b16;
+      --hero-overlay: linear-gradient(180deg, rgba(5, 8, 17, 0.35) 0%, rgba(5, 8, 17, 0.82) 78%, var(--bg) 100%);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-elevated: #ffffff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-hover: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.84);
+      --border: rgba(15, 23, 42, 0.085);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.14);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.11);
+      --green-text: #047857;
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --amber-text: #b45309;
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.1);
+      --red-text: #b91c1c;
+      --shopee: #ee4d2d;
+      --lazada: #1d4ed8;
+      --tiktok: #e11d48;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+      --chart-grid: rgba(15, 23, 42, 0.07);
+      --chart-tick: #64748b;
+      --proof-bg: #eef2f7;
+      --hero-overlay: linear-gradient(180deg, rgba(245, 247, 251, 0.25) 0%, rgba(245, 247, 251, 0.78) 78%, var(--bg) 100%);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.45;
-      padding-bottom: 48px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.32s ease, color 0.32s ease;
     }
+
+    h1, h2, h3, .brand-name {
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
 
     .container {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: 0 20px;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 22px;
-      padding-bottom: 18px;
+    /* ==========================================================================
+       STICKY GLASSMORPHIC NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.32s ease, border-color 0.32s ease;
     }
 
-    .brand h1 {
-      font-size: clamp(1.45rem, 3vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-size: 1.15rem; font-weight: 800; }
+    .brand-tag { font-size: 0.68rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--green-text);
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .updated-pill {
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      opacity: 0;
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(0.7); opacity: 0.85; }
+      80%, 100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       CINEMATIC HERO WITH 60FPS AMBIENT MOTION CANVAS ("VIDEO-LIKE" BACKDROP)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 58px 0 38px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-overlay);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .sale-banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      backdrop-filter: blur(12px);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(125deg, var(--accent) 0%, var(--accent-2) 52%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.96rem, 1.4vw, 1.08rem);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 22px;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px var(--accent-glow);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.07); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    /* Hero Right: Live Sale Radar Card */
+    .radar-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .radar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--shopee), var(--lazada), var(--tiktok), var(--green));
+    }
+
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .radar-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
     }
 
-    .updated-pill strong { color: var(--text); }
+    .radar-event {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .radar-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cd-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .cd-unit {
+      font-size: 0.66rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .radar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       LIVE REEL TICKER (SMOOTH MOTION MARQUEE)
+       ========================================================================== */
+    .ticker-wrap {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: 10px 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: ticker 30s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .ticker-item strong { color: var(--text); }
+    .ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       KPI STATS BENTO BAR
+       ========================================================================== */
+    .stats-section { padding: 28px 0 8px; }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
     }
 
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 16px 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
     }
 
     .stat-value {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      margin-top: 4px;
+      margin-top: 6px;
+      line-height: 1.1;
     }
 
+    .stat-value.sm { font-size: 1.02rem; margin-top: 10px; }
     .stat-value.green { color: var(--green); }
     .stat-value.amber { color: var(--amber); }
 
-    .controls {
+    /* ==========================================================================
+       CONTROLS & LIVE DEALS GRID
+       ========================================================================== */
+    .deals-section { padding: 26px 0 46px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 { font-size: 1.55rem; font-weight: 800; }
+    .section-head p { font-size: 0.9rem; color: var(--muted); }
+
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .tab-btn {
-      background: var(--surface);
+      background: transparent;
       color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
+      border: 1px solid transparent;
+      border-radius: 10px;
       padding: 8px 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.2s ease;
     }
 
-    .tab-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #07101f;
-      border-color: transparent;
-    }
-
+    .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+    .tab-btn.active { background: var(--text); color: var(--bg); }
     .tab-btn.active[data-platform="shopee"] { background: var(--shopee); color: #fff; }
     .tab-btn.active[data-platform="lazada"] { background: var(--lazada); color: #fff; }
     .tab-btn.active[data-platform="tiktok"] { background: var(--tiktok); color: #fff; }
@@ -153,135 +582,155 @@
       align-items: center;
       flex: 1;
       justify-content: flex-end;
-      min-width: 240px;
+      min-width: 260px;
     }
 
-    .search-input {
-      background: var(--surface);
+    .search-input,
+    .sort-select {
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-      min-width: 180px;
-      flex: 1;
-      max-width: 280px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input { flex: 1; min-width: 170px; max-width: 260px; }
+    .search-input:focus, .sort-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
     .toggle-btn {
-      background: var(--surface);
-      color: var(--muted);
+      background: var(--surface-2);
+      color: var(--text-secondary);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 13px;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .toggle-btn.active {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.5);
+      background: var(--green-soft);
+      color: var(--green-text);
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
+    /* Product Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+      gap: 20px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      gap: 14px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-sm);
+      animation: cardEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
     }
 
     .card.deal-hit {
-      border-color: rgba(34, 197, 94, 0.45);
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.12) inset;
+      border-color: rgba(16, 185, 129, 0.48);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.14) inset, var(--shadow-sm);
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
-    .badge-shopee { background: rgba(238, 77, 45, 0.18); color: #ff8c73; border: 1px solid rgba(238, 77, 45, 0.4); }
-    .badge-lazada { background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(37, 99, 235, 0.45); }
-    .badge-tiktok { background: rgba(254, 44, 85, 0.2); color: #fda4af; border: 1px solid rgba(254, 44, 85, 0.45); }
-    .badge-atl { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.48); }
-    .badge-hit { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
-    .badge-warn { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-shopee { background: rgba(238, 77, 45, 0.15); color: var(--shopee); border: 1px solid rgba(238, 77, 45, 0.35); }
+    .badge-lazada { background: rgba(37, 99, 235, 0.16); color: var(--lazada); border: 1px solid rgba(37, 99, 235, 0.35); }
+    [data-theme="dark"] .badge-lazada { color: #93c5fd; }
+    .badge-tiktok { background: rgba(254, 44, 85, 0.16); color: var(--tiktok); border: 1px solid rgba(254, 44, 85, 0.35); }
+    [data-theme="dark"] .badge-tiktok { color: #fda4af; }
+    .badge-hit { background: var(--green-soft); color: var(--green-text); border: 1px solid rgba(16, 185, 129, 0.38); }
+    .badge-atl { background: var(--amber-soft); color: var(--amber-text); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-warn { background: var(--red-soft); color: var(--red-text); border: 1px solid rgba(239, 68, 68, 0.35); }
 
     .item-title {
-      font-size: 1.03rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 1.06rem;
+      font-weight: 800;
       line-height: 1.35;
+      color: var(--text);
     }
 
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
+    .price-panel {
       background: var(--surface-2);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-main-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
     .current-price {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-top: 2px;
     }
 
     .current-price.hit { color: var(--green); }
 
-    .price-meta {
+    .price-metrics {
+      display: grid;
+      gap: 4px;
       text-align: right;
       font-size: 0.8rem;
       color: var(--muted);
     }
 
-    .price-meta div strong { color: var(--text); }
+    .price-metrics strong { color: var(--text); font-weight: 700; }
 
+    /* Cropped Proof Box */
     .proof-box {
       position: relative;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #090d1a;
+      background: var(--proof-bg);
       aspect-ratio: 16 / 9;
       cursor: zoom-in;
     }
@@ -291,22 +740,23 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.2s ease;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .proof-box:hover img { transform: scale(1.02); }
+    .proof-box:hover img { transform: scale(1.035); }
 
-    .proof-tag {
+    .proof-overlay-pill {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(9, 13, 26, 0.82);
-      color: #e2e8f0;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(5, 8, 17, 0.78);
+      color: #f8fafc;
       font-size: 0.72rem;
-      padding: 4px 8px;
+      font-weight: 600;
+      padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
     }
 
     .proof-placeholder {
@@ -316,24 +766,25 @@
       justify-content: center;
       color: var(--muted);
       font-size: 0.84rem;
+      padding: 16px;
       text-align: center;
-      padding: 12px;
     }
 
+    /* Inline Chart.js Box */
     .chart-wrap {
-      height: 155px;
-      background: rgba(9, 13, 26, 0.45);
+      height: 158px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
+      border-radius: 14px;
+      padding: 10px 12px;
     }
 
+    /* 3-App Compare Footer */
     .card-footer {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-top: auto;
-      padding-top: 4px;
     }
 
     .footer-meta {
@@ -341,14 +792,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    }
-
-    .compare-label {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     .compare-row {
@@ -361,80 +806,161 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 9px 8px;
-      border-radius: 10px;
-      text-align: center;
+      font-size: 0.82rem;
+      padding: 10px 8px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      transition: filter 0.16s ease, transform 0.16s ease;
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .compare-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .compare-btn.shopee { background: rgba(238, 77, 45, 0.2); color: #ffb3a1; border-color: rgba(238, 77, 45, 0.45); }
-    .compare-btn.lazada { background: rgba(37, 99, 235, 0.24); color: #bfdbfe; border-color: rgba(37, 99, 235, 0.5); }
-    .compare-btn.tiktok { background: rgba(254, 44, 85, 0.22); color: #fecdd3; border-color: rgba(254, 44, 85, 0.5); }
-    .compare-btn.active-source { box-shadow: 0 0 0 1.5px var(--green) inset; }
-
-    .checked-at {
-      font-size: 0.76rem;
-      color: var(--muted);
+    .compare-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .compare-btn.shopee { background: rgba(238, 77, 45, 0.14); color: var(--shopee); border-color: rgba(238, 77, 45, 0.38); }
+    [data-theme="dark"] .compare-btn.shopee { color: #ffb3a1; }
+    .compare-btn.lazada { background: rgba(37, 99, 235, 0.15); color: var(--lazada); border-color: rgba(37, 99, 235, 0.38); }
+    [data-theme="dark"] .compare-btn.lazada { color: #bfdbfe; }
+    .compare-btn.tiktok { background: rgba(254, 44, 85, 0.14); color: var(--tiktok); border-color: rgba(254, 44, 85, 0.38); }
+    [data-theme="dark"] .compare-btn.tiktok { color: #fecdd3; }
+    .compare-btn.active-source {
+      box-shadow: 0 0 0 1.5px var(--green) inset;
     }
 
     .deal-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       text-decoration: none;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
+      background: linear-gradient(135deg, var(--green), #059669);
       color: #fff;
       font-weight: 700;
       font-size: 0.88rem;
-      padding: 9px 15px;
-      border-radius: 10px;
-      white-space: nowrap;
-      transition: filter 0.16s ease, transform 0.16s ease;
+      padding: 11px 16px;
+      border-radius: 11px;
     }
 
-    .deal-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    /* ==========================================================================
+       HOW IT WORKS — ENTERPRISE TRUST SECTION
+       ========================================================================== */
+    .trust-section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+    }
 
-    .empty-state {
-      text-align: center;
-      padding: 54px 20px;
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .trust-card {
       background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .trust-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .trust-card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 6px; }
+    .trust-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 46px;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: var(--accent); }
+
+    .disclosure {
+      margin-top: 14px;
+      max-width: 760px;
+      font-size: 0.78rem;
+      line-height: 1.55;
       color: var(--muted);
     }
 
-    .empty-state h2 { color: var(--text); margin-bottom: 8px; font-size: 1.2rem; }
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 58px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 20px;
+      color: var(--muted);
+    }
 
-    /* Proof Lightbox Modal */
+    .empty-state h3 { color: var(--text); margin-bottom: 8px; }
+
+    /* ==========================================================================
+       PROOF LIGHTBOX MODAL
+       ========================================================================== */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.88);
-      backdrop-filter: blur(6px);
+      background: rgba(3, 7, 18, 0.86);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
       z-index: 1000;
+      animation: fadeIn 0.2s ease;
     }
 
     .lightbox.open { display: flex; }
 
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     .lightbox-content {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 960px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 980px;
       width: 100%;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.97);
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      to { transform: scale(1); }
     }
 
     .lightbox-header {
@@ -442,92 +968,261 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
     }
 
-    .lightbox-title { font-weight: 700; font-size: 0.96rem; }
-    .lightbox-sub { font-size: 0.8rem; color: var(--muted); }
+    .lightbox-title { font-weight: 800; font-size: 0.98rem; color: var(--text); }
+    .lightbox-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
     .close-btn {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
+      border-radius: 10px;
+      padding: 7px 14px;
       cursor: pointer;
       font-weight: 700;
+      font-size: 0.84rem;
     }
 
     .lightbox-img-wrap {
-      background: #050814;
-      max-height: 75vh;
+      background: var(--proof-bg);
+      max-height: 70vh;
       overflow: auto;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .lightbox-img-wrap img {
-      max-width: 100%;
-      max-height: 75vh;
-      display: block;
+    .lightbox-img-wrap img { max-width: 100%; max-height: 70vh; display: block; }
+
+    .lightbox-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
-    @media (max-width: 520px) {
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 560px) {
       .grid { grid-template-columns: 1fr; }
-      .current-price { font-size: 1.4rem; }
+      .live-pill { display: none; }
+      .current-price { font-size: 1.48rem; }
+      .hero { padding: 36px 0 28px; }
       .filters-right { justify-content: stretch; }
       .search-input { max-width: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>🇵🇭 TipidTracker</h1>
-        <p>Live price history &amp; verified screenshot proofs across Shopee PH, Lazada PH &amp; TikTok Shop PH</p>
-      </div>
-      <div class="updated-pill">
-        Last updated: <strong id="lastUpdated">Loading…</strong>
-      </div>
-    </header>
+  <!-- Sticky Glassmorphic Navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline>
+            <polyline points="16 17 22 17 22 11"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">TipidTracker</span>
+          <span class="brand-tag">PH Price Intelligence</span>
+        </div>
+      </a>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Tracked Items</div>
-        <div class="stat-value" id="statTotal">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Target Deals Hit</div>
-        <div class="stat-value green" id="statHits">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">All-Time Lows</div>
-        <div class="stat-value amber" id="statAtl">0</div>
-      </div>
-    </section>
-
-    <section class="controls">
-      <div class="tabs" id="platformTabs">
-        <button class="tab-btn active" data-platform="all">All Platforms</button>
-        <button class="tab-btn" data-platform="shopee">Shopee PH</button>
-        <button class="tab-btn" data-platform="lazada">Lazada PH</button>
-        <button class="tab-btn" data-platform="tiktok">TikTok Shop PH</button>
+      <div class="nav-links">
+        <a href="#deals">Live Deals</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="https://www.facebook.com/844033632122138" target="_blank" rel="noopener noreferrer">Facebook Page ↗</a>
       </div>
 
-      <div class="filters-right">
-        <input id="searchInput" class="search-input" type="search" placeholder="Search product..." />
-        <button id="dealsOnlyBtn" class="toggle-btn" type="button">🔥 Target Hit Only</button>
+      <div class="nav-actions">
+        <div class="live-pill" title="Automated monitoring active in Philippine Time">
+          <span class="pulse-dot"></span>
+          <span>Live PHT Monitor</span>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark or light mode">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Bright</span>
+        </button>
       </div>
-    </section>
+    </div>
+  </nav>
 
-    <main id="cardsGrid" class="grid"></main>
+  <!-- Cinematic Ambient Motion Hero -->
+  <header id="top" class="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="container hero-content">
+      <div>
+        <div id="saleBannerPill" class="sale-banner-pill">⚡ Verified PH E-Commerce Price Tracking</div>
+        <h1>Stop Paying <span class="gradient-text">Fake Sale</span> Prices in the PH.</h1>
+        <p class="hero-sub">
+          TipidTracker monitors real-time Philippine Peso prices across <strong>Shopee PH</strong>, <strong>Lazada PH</strong>, and <strong>TikTok Shop PH</strong> — backed by cropped screenshot proofs, All-Time Low charts, and instant 3-app price comparisons.
+        </p>
+        <div class="hero-ctas">
+          <a href="#deals" class="btn-primary">Explore Live Deals ↓</a>
+          <a href="https://www.facebook.com/844033632122138" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Follow TipidTracker FB ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Live PH Mega Sale / Sweldo Countdown Radar -->
+      <aside class="radar-card" aria-label="PH Sale Radar">
+        <div class="radar-header">
+          <span class="radar-title">PH Sale Radar • PHT</span>
+          <span id="radarStatusBadge" class="badge badge-hit">Monitoring</span>
+        </div>
+        <div id="radarEventName" class="radar-event">Loading next PH sale…</div>
+        <div id="radarEventDesc" class="radar-desc">Turbo 2-hour price checks auto-activate on Sweldo &amp; Mega Sale days.</div>
+        <div class="countdown-grid tabular">
+          <div class="cd-box"><div id="cdDays" class="cd-num">00</div><div class="cd-unit">Days</div></div>
+          <div class="cd-box"><div id="cdHours" class="cd-num">00</div><div class="cd-unit">Hrs</div></div>
+          <div class="cd-box"><div id="cdMins" class="cd-num">00</div><div class="cd-unit">Min</div></div>
+          <div class="cd-box"><div id="cdSecs" class="cd-num">00</div><div class="cd-unit">Sec</div></div>
+        </div>
+        <div class="radar-meta">
+          <span>Sweldo: 15th &amp; 30th</span>
+          <span>Mega: 1.1 • 2.2 • 3.3 … 12.12</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Live Motion Ticker Strip -->
+  <div class="ticker-wrap" aria-label="Live price ticker">
+    <div id="tickerTrack" class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span>Loading verified PH price feed…</span>
+    </div>
   </div>
 
-  <!-- Proof Screenshot Lightbox -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Proof Preview">
+  <!-- KPI Summary Bento -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Tracked Products</div>
+          <div id="statTotal" class="stat-value tabular">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Target Hits</div>
+          <div id="statHits" class="stat-value green tabular">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">All-Time Lows</div>
+          <div id="statAtl" class="stat-value amber tabular">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Last Verified Sync</div>
+          <div id="lastUpdated" class="stat-value sm tabular">Loading…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Live Deals Dashboard -->
+  <section id="deals" class="deals-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Verified Live Deals &amp; Price History</h2>
+          <p>Click any screenshot proof to inspect full resolution, or compare prices across Shopee, Lazada &amp; TikTok Shop.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="tabs" id="platformTabs">
+          <button class="tab-btn active" data-platform="all">All Platforms</button>
+          <button class="tab-btn" data-platform="shopee">Shopee PH</button>
+          <button class="tab-btn" data-platform="lazada">Lazada PH</button>
+          <button class="tab-btn" data-platform="tiktok">TikTok Shop PH</button>
+        </div>
+
+        <div class="filters-right">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search product or brand…" />
+          <select id="sortSelect" class="sort-select" aria-label="Sort items">
+            <option value="featured">Sort: Featured</option>
+            <option value="lowest">Lowest Price</option>
+            <option value="highest">Highest Price</option>
+          </select>
+          <button id="dealsOnlyBtn" class="toggle-btn" type="button">🎯 Target Hit Only</button>
+        </div>
+      </div>
+
+      <main id="cardsGrid" class="grid"></main>
+    </div>
+  </section>
+
+  <!-- How It Works / Brand Authority Section -->
+  <section id="how-it-works" class="trust-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Why Pinoy Shoppers Trust TipidTracker</h2>
+          <p>Built like a financial price terminal — engineered specifically for Philippine online shopping.</p>
+        </div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">📸</div>
+          <h3>Real Cropped Screenshot Proofs</h3>
+          <p>Every recorded price drop is backed by a live cropped PNG screenshot captured straight from the official product page with a PHT timestamp.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">📉</div>
+          <h3>Fake-Sale Protection &amp; All-Time Lows</h3>
+          <p>We log historical prices and compare against 30-day averages and All-Time Lows so you immediately spot genuine discounts on Sweldo &amp; Mega Sales.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">⚖️</div>
+          <h3>Instant 3-App Price Comparison</h3>
+          <p>Compare Shopee PH, Lazada PH, and TikTok Shop PH side-by-side on every product card and checkout wherever your vouchers save you the most.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color: var(--text); font-size: 0.96rem;">🇵🇭 TipidTracker</strong>
+          <p style="margin-top: 4px;">Automated PH Price Intelligence • Shopee PH, Lazada PH &amp; TikTok Shop PH</p>
+          <p class="disclosure">
+            <strong>Affiliate Disclosure:</strong> Some outbound links on TipidTracker are affiliate links. If you purchase through them, we may earn a small commission at zero extra cost to you — helping keep TipidTracker free and updated 24/7. Prices and voucher availability can change anytime on merchant platforms.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#deals">Live Deals</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="https://www.facebook.com/844033632122138" target="_blank" rel="noopener noreferrer">Facebook Page ↗</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Proof Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Verified Screenshot Proof">
     <div class="lightbox-content">
       <div class="lightbox-header">
         <div>
@@ -537,19 +1232,25 @@
         <button id="lbClose" class="close-btn" type="button">✕ Close</button>
       </div>
       <div class="lightbox-img-wrap">
-        <img id="lbImg" src="" alt="Screenshot proof" />
+        <img id="lbImg" src="" alt="Verified price screenshot proof" />
       </div>
+      <div id="lbFooter" class="lightbox-footer"></div>
     </div>
   </div>
 
   <script>
+    /* ========================================================================
+       STATE & CONSTANTS
+       ======================================================================== */
     const state = {
       items: [],
       updatedAt: null,
       platform: 'all',
       search: '',
+      sort: 'featured',
       dealsOnly: false,
       charts: [],
+      theme: 'dark',
     };
 
     const PLATFORM_LABELS = {
@@ -558,6 +1259,212 @@
       tiktok: 'TikTok Shop PH',
     };
 
+    /* ========================================================================
+       THEME ENGINE (DARK / BRIGHT MODE WITH LIVE CHART RE-THEMING)
+       ======================================================================== */
+    function initTheme() {
+      const saved = localStorage.getItem('tipidtracker-theme');
+      const preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      applyTheme(saved || preferred, false);
+    }
+
+    function applyTheme(theme, rerender = true) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      localStorage.setItem('tipidtracker-theme', state.theme);
+
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (state.theme === 'dark') {
+        icon.textContent = '☀️';
+        label.textContent = 'Bright';
+      } else {
+        icon.textContent = '🌙';
+        label.textContent = 'Dark';
+      }
+      if (rerender && state.items.length > 0) {
+        renderGrid();
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
+    });
+
+    /* ========================================================================
+       60FPS CINEMATIC AMBIENT MOTION CANVAS ("VIDEO-STYLE" TECH BACKDROP)
+       ======================================================================== */
+    function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const orbs = [
+        { x: 0.2, y: 0.3, r: 280, vx: 0.00022, vy: 0.00016, hue: '56, 189, 248' },
+        { x: 0.78, y: 0.25, r: 320, vx: -0.00018, vy: 0.00021, hue: '129, 140, 248' },
+        { x: 0.55, y: 0.78, r: 260, vx: 0.00015, vy: -0.00019, hue: '16, 185, 129' },
+      ];
+
+      const nodes = Array.from({ length: 28 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00045,
+        vy: (Math.random() - 0.5) * 0.00045,
+        size: 1.4 + Math.random() * 1.8,
+      }));
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      let t = 0;
+      function draw() {
+        t += 0.008;
+        ctx.clearRect(0, 0, width, height);
+        const isDark = state.theme === 'dark';
+
+        // 1. Subtle animated aurora video-like light fields
+        for (const o of orbs) {
+          o.x += o.vx;
+          o.y += o.vy;
+          if (o.x < 0.05 || o.x > 0.95) o.vx *= -1;
+          if (o.y < 0.05 || o.y > 0.95) o.vy *= -1;
+
+          const gx = o.x * width;
+          const gy = o.y * height;
+          const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, o.r);
+          const alpha = isDark ? 0.22 : 0.14;
+          grad.addColorStop(0, `rgba(${o.hue}, ${alpha})`);
+          grad.addColorStop(1, `rgba(${o.hue}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        // 2. Smooth flowing data-wave spline (looks like live price telemetry)
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 18) {
+          const y = height * 0.62 + Math.sin(x * 0.007 + t * 2) * 26 + Math.cos(x * 0.015 - t) * 14;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.2)' : 'rgba(2, 132, 199, 0.16)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // 3. Connected tech constellation nodes
+        const lineColor = isDark ? '148, 163, 184' : '15, 23, 42';
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x = (a.x + a.vx + 1) % 1;
+          a.y = (a.y + a.vy + 1) % 1;
+          const ax = a.x * width;
+          const ay = a.y * height;
+
+          ctx.beginPath();
+          ctx.arc(ax, ay, a.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${lineColor}, ${isDark ? 0.36 : 0.22})`;
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const bx = b.x * width;
+            const by = b.y * height;
+            const dist = Math.hypot(ax - bx, ay - by);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(ax, ay);
+              ctx.lineTo(bx, by);
+              ctx.strokeStyle = `rgba(${lineColor}, ${(1 - dist / 135) * (isDark ? 0.14 : 0.09)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        if (!reducedMotion) requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    /* ========================================================================
+       PH SALE RADAR & LIVE COUNTDOWN (ASIA/MANILA PHT)
+       ======================================================================== */
+    function updatePhSaleRadar() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Manila',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+      }).formatToParts(now);
+      const m = Object.fromEntries(parts.map((p) => [p.type, Number(p.value)]));
+      const phNow = new Date(Date.UTC(m.year, m.month - 1, m.day, m.hour === 24 ? 0 : m.hour, m.minute, m.second));
+
+      // Build upcoming PH sale milestones (Double-digit + Sweldo 15th & 30th)
+      const candidates = [];
+      for (let offsetMonth = 0; offsetMonth <= 2; offsetMonth++) {
+        const y = m.year + Math.floor((m.month - 1 + offsetMonth) / 12);
+        const mo = ((m.month - 1 + offsetMonth) % 12) + 1;
+        candidates.push({ name: `${mo}.${mo} Mega Sale`, date: new Date(Date.UTC(y, mo - 1, mo, 0, 0, 0)) });
+        candidates.push({ name: `Sweldo Payday Sale (${mo}/15)`, date: new Date(Date.UTC(y, mo - 1, 15, 0, 0, 0)) });
+        const lastDay = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+        candidates.push({ name: `Month-End Sweldo Sale (${mo}/${lastDay})`, date: new Date(Date.UTC(y, mo - 1, lastDay, 0, 0, 0)) });
+      }
+
+      // Check if today is already a Sale Day / Sale Eve
+      const isDoubleDigit = m.month === m.day;
+      const isSaleEve = (m.month === 12 && m.day === 31) || (m.day === m.month - 1 && m.month >= 2);
+      const isSweldo = (m.day >= 14 && m.day <= 16) || m.day >= 29;
+
+      const bannerPill = document.getElementById('saleBannerPill');
+      const radarBadge = document.getElementById('radarStatusBadge');
+      if (isDoubleDigit) {
+        bannerPill.textContent = `🔥 ${m.month}.${m.day} MEGA SALE LIVE — 2-Hour Turbo Checks Active`;
+        radarBadge.textContent = 'TURBO 2H LIVE';
+      } else if (isSaleEve) {
+        const nextM = m.month === 12 ? 1 : m.month + 1;
+        bannerPill.textContent = `⚡ ${nextM}.${nextM} Sale Eve Active — 2-Hour Turbo Monitoring ON`;
+        radarBadge.textContent = 'TURBO 2H ON';
+      } else if (isSweldo) {
+        bannerPill.textContent = '💸 Sweldo / Payday Sale Window — 2-Hour Turbo Checks Active';
+        radarBadge.textContent = 'TURBO 2H ON';
+      } else {
+        bannerPill.textContent = '⚡ #1 PH Verified Price Intelligence — Shopee • Lazada • TikTok';
+        radarBadge.textContent = 'LIVE MONITOR';
+      }
+
+      candidates.sort((a, b) => a.date - b.date);
+      const nextEvent = candidates.find((c) => c.date > phNow) || candidates[0];
+      const diffMs = Math.max(0, nextEvent.date - phNow);
+
+      const d = Math.floor(diffMs / 86400000);
+      const h = Math.floor((diffMs % 86400000) / 3600000);
+      const mi = Math.floor((diffMs % 3600000) / 60000);
+      const s = Math.floor((diffMs % 60000) / 1000);
+
+      document.getElementById('radarEventName').textContent = `Next: ${nextEvent.name}`;
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mi).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+
+    /* ========================================================================
+       FORMATTERS & HELPERS
+       ======================================================================== */
     function formatPhp(val) {
       if (typeof val !== 'number' || !Number.isFinite(val)) return '—';
       return '₱' + val.toLocaleString('en-PH', {
@@ -567,16 +1474,12 @@
     }
 
     function formatPhDate(iso) {
-      if (!iso) return 'Not yet checked';
+      if (!iso) return 'Waiting for sync';
       const d = new Date(iso);
       if (Number.isNaN(d.getTime())) return iso;
       return new Intl.DateTimeFormat('en-PH', {
         timeZone: 'Asia/Manila',
-        month: 'short',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true,
+        month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: true,
       }).format(d) + ' PHT';
     }
 
@@ -584,9 +1487,7 @@
       const d = new Date(iso);
       if (Number.isNaN(d.getTime())) return '';
       return new Intl.DateTimeFormat('en-PH', {
-        timeZone: 'Asia/Manila',
-        month: 'short',
-        day: 'numeric',
+        timeZone: 'Asia/Manila', month: 'short', day: 'numeric',
       }).format(d);
     }
 
@@ -603,6 +1504,24 @@
       state.charts = [];
     }
 
+    /* ========================================================================
+       RENDER TICKER, STATS, CHARTS & CARDS
+       ======================================================================== */
+    function renderTicker() {
+      const track = document.getElementById('tickerTrack');
+      const items = state.items.filter((i) => typeof i.current_price === 'number');
+      const chips = items.length > 0
+        ? items.map((i) => {
+            const hit = i.current_price <= i.target_price ? '🎯 TARGET HIT' : 'LIVE';
+            return `<span class="ticker-item"><span class="ticker-dot"></span><span>${escapeHtml(PLATFORM_LABELS[i.platform] || i.platform)}</span> <strong>${escapeHtml(i.name.slice(0, 42))}</strong> <span style="color:var(--green);font-weight:800;">${formatPhp(i.current_price)}</span> <span style="opacity:0.7;">(${hit})</span></span>`;
+          })
+        : ['<span class="ticker-item"><span class="ticker-dot"></span>Real-time price tracking across Shopee PH, Lazada PH &amp; TikTok Shop PH</span>'];
+
+      // Repeat for seamless infinite marquee
+      const unit = chips.join('');
+      track.innerHTML = unit + unit + unit + unit;
+    }
+
     function renderStats() {
       const items = state.items;
       const hits = items.filter((i) => typeof i.current_price === 'number' && i.current_price <= i.target_price).length;
@@ -611,7 +1530,7 @@
       document.getElementById('statTotal').textContent = items.length;
       document.getElementById('statHits').textContent = hits;
       document.getElementById('statAtl').textContent = atls;
-      document.getElementById('lastUpdated').textContent = state.updatedAt ? formatPhDate(state.updatedAt) : 'Waiting for first run';
+      document.getElementById('lastUpdated').textContent = state.updatedAt ? formatPhDate(state.updatedAt) : 'Syncing soon';
     }
 
     function openLightbox(item) {
@@ -622,6 +1541,21 @@
       document.getElementById('lbTitle').textContent = item.name;
       document.getElementById('lbSub').textContent =
         `${PLATFORM_LABELS[item.platform] || item.platform} • ${formatPhp(item.current_price)} • Verified ${formatPhDate(item.last_ok_at || item.last_checked)}`;
+
+      const footer = document.getElementById('lbFooter');
+      if (item.compare_links) {
+        footer.innerHTML = `
+          <span style="font-size:0.8rem;color:var(--muted);font-weight:600;">Compare sa 3 apps:</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${item.compare_links.shopee ? `<a class="compare-btn shopee" style="padding:8px 14px;" href="${escapeHtml(item.compare_links.shopee)}" target="_blank" rel="noopener noreferrer sponsored">Shopee PH ↗</a>` : ''}
+            ${item.compare_links.lazada ? `<a class="compare-btn lazada" style="padding:8px 14px;" href="${escapeHtml(item.compare_links.lazada)}" target="_blank" rel="noopener noreferrer sponsored">Lazada PH ↗</a>` : ''}
+            ${item.compare_links.tiktok ? `<a class="compare-btn tiktok" style="padding:8px 14px;" href="${escapeHtml(item.compare_links.tiktok)}" target="_blank" rel="noopener noreferrer sponsored">TikTok Shop ↗</a>` : ''}
+          </div>
+        `;
+      } else {
+        footer.innerHTML = `<a class="deal-btn" href="${escapeHtml(item.affiliate_url || item.url)}" target="_blank" rel="noopener noreferrer sponsored">Check Deal ↗</a>`;
+      }
+
       lb.classList.add('open');
     }
 
@@ -633,34 +1567,43 @@
       const history = Array.isArray(item.history) ? item.history : [];
       if (history.length === 0) return;
 
+      const styles = getComputedStyle(document.documentElement);
+      const gridColor = styles.getPropertyValue('--chart-grid').trim();
+      const tickColor = styles.getPropertyValue('--chart-tick').trim();
+
       const labels = history.map((h) => formatShortDate(h.timestamp));
       const prices = history.map((h) => h.price);
       const targetLine = history.map(() => item.target_price);
 
       const lineColor =
         item.platform === 'shopee' ? '#ee4d2d' :
-        item.platform === 'lazada' ? '#3b82f6' : '#fe2c55';
+        item.platform === 'lazada' ? '#2563eb' : '#fe2c55';
 
-      const chart = new Chart(canvas.getContext('2d'), {
+      const ctx = canvas.getContext('2d');
+      const fillGrad = ctx.createLinearGradient(0, 0, 0, 140);
+      fillGrad.addColorStop(0, lineColor + '44');
+      fillGrad.addColorStop(1, lineColor + '00');
+
+      const chart = new Chart(ctx, {
         type: 'line',
         data: {
           labels,
           datasets: [
             {
-              label: 'Price',
+              label: 'Verified Price',
               data: prices,
               borderColor: lineColor,
-              backgroundColor: lineColor + '22',
+              backgroundColor: fillGrad,
               fill: true,
-              tension: 0.25,
-              borderWidth: 2,
-              pointRadius: history.length <= 12 ? 3 : 1.5,
-              pointHoverRadius: 5,
+              tension: 0.3,
+              borderWidth: 2.2,
+              pointRadius: history.length <= 12 ? 3.5 : 1.5,
+              pointHoverRadius: 5.5,
             },
             {
               label: 'Target Price',
               data: targetLine,
-              borderColor: '#22c55e',
+              borderColor: '#10b981',
               borderWidth: 1.5,
               borderDash: [5, 4],
               pointRadius: 0,
@@ -675,26 +1618,26 @@
           plugins: {
             legend: {
               display: true,
-              labels: { color: '#9aa7c7', boxWidth: 12, font: { size: 11 } },
+              labels: { color: tickColor, boxWidth: 12, font: { size: 11, weight: '600' } },
             },
             tooltip: {
               callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: ${formatPhp(ctx.parsed.y)}`,
+                label: (c) => `${c.dataset.label}: ${formatPhp(c.parsed.y)}`,
               },
             },
           },
           scales: {
             x: {
-              ticks: { color: '#9aa7c7', maxTicksLimit: 5, font: { size: 10 } },
+              ticks: { color: tickColor, maxTicksLimit: 5, font: { size: 10 } },
               grid: { display: false },
             },
             y: {
               ticks: {
-                color: '#9aa7c7',
+                color: tickColor,
                 font: { size: 10 },
                 callback: (v) => '₱' + Number(v).toLocaleString('en-PH'),
               },
-              grid: { color: 'rgba(255,255,255,0.06)' },
+              grid: { color: gridColor },
             },
           },
         },
@@ -703,11 +1646,18 @@
       state.charts.push(chart);
     }
 
+    function observeCards() {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, idx) => {
+        card.style.animationDelay = `${Math.min(idx * 70, 280)}ms`;
+      });
+    }
+
     function renderGrid() {
       destroyCharts();
       const grid = document.getElementById('cardsGrid');
 
-      const filtered = state.items.filter((item) => {
+      let filtered = state.items.filter((item) => {
         if (state.platform !== 'all' && item.platform !== state.platform) return false;
         if (state.dealsOnly && !(typeof item.current_price === 'number' && item.current_price <= item.target_price)) return false;
         if (state.search) {
@@ -717,12 +1667,25 @@
         return true;
       });
 
+      if (state.sort === 'lowest') {
+        filtered = [...filtered].sort((a, b) => (a.current_price ?? 1e12) - (b.current_price ?? 1e12));
+      } else if (state.sort === 'highest') {
+        filtered = [...filtered].sort((a, b) => (b.current_price ?? -1) - (a.current_price ?? -1));
+      } else {
+        // Featured: Target hits first, then All-Time Lows
+        filtered = [...filtered].sort((a, b) => {
+          const aHit = typeof a.current_price === 'number' && a.current_price <= a.target_price ? 1 : 0;
+          const bHit = typeof b.current_price === 'number' && b.current_price <= b.target_price ? 1 : 0;
+          return bHit - aHit;
+        });
+      }
+
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="empty-state" style="grid-column: 1 / -1;">
-            <h2>No tracked items to show yet</h2>
+          <div class="empty-state">
+            <h3>No matching deals right now</h3>
             <p>${state.items.length === 0
-              ? 'Run <code>node tracker.js --headed --limit 1</code> after adding your products in <code>watchlist.json</code>.'
+              ? 'TipidTracker is waiting for its next automated price sync.'
               : 'Try switching platform tabs or clearing your search filter.'}</p>
           </div>
         `;
@@ -739,27 +1702,28 @@
         const cacheBust = item.last_ok_at ? encodeURIComponent(item.last_ok_at) : '1';
 
         let statusBadge = '';
-        if (item.status === 'skipped_captcha') statusBadge = '<span class="badge badge-warn">CAPTCHA Skipped</span>';
-        else if (item.status === 'skipped_login') statusBadge = '<span class="badge badge-warn">Login Needed</span>';
-        else if (item.status === 'error') statusBadge = '<span class="badge badge-warn">Check Error</span>';
+        if (item.status === 'skipped_captcha') statusBadge = '<span class="badge badge-warn">Verify Pending</span>';
+        else if (item.status === 'skipped_login') statusBadge = '<span class="badge badge-warn">Login Pending</span>';
+        else if (item.status === 'error') statusBadge = '<span class="badge badge-warn">Retry Queued</span>';
 
         const card = document.createElement('article');
         card.className = `card${isHit ? ' deal-hit' : ''}`;
         card.innerHTML = `
-          <div class="card-top">
-            <div class="badges">
-              <span class="badge badge-${platformKey}">${escapeHtml(PLATFORM_LABELS[platformKey] || item.platform)}</span>
-              ${isHit ? '<span class="badge badge-hit">🎯 Target Hit</span>' : ''}
-              ${isAtl ? '<span class="badge badge-atl">🏆 All-Time Low</span>' : ''}
-              ${statusBadge}
-            </div>
+          <div class="badges">
+            <span class="badge badge-${platformKey}">${escapeHtml(PLATFORM_LABELS[platformKey] || item.platform)}</span>
+            ${isHit ? '<span class="badge badge-hit">🎯 Target Hit</span>' : ''}
+            ${isAtl ? '<span class="badge badge-atl">🏆 All-Time Low</span>' : ''}
+            ${statusBadge}
           </div>
 
-          <h2 class="item-title">${escapeHtml(item.name)}</h2>
+          <h3 class="item-title">${escapeHtml(item.name)}</h3>
 
-          <div class="price-row">
-            <div class="current-price${isHit ? ' hit' : ''}">${formatPhp(item.current_price)}</div>
-            <div class="price-meta">
+          <div class="price-panel">
+            <div>
+              <div class="price-main-label">Verified Live Price</div>
+              <div class="current-price tabular${isHit ? ' hit' : ''}">${formatPhp(item.current_price)}</div>
+            </div>
+            <div class="price-metrics tabular">
               <div>Target: <strong>${formatPhp(item.target_price)}</strong></div>
               <div>All-Time Low: <strong>${formatPhp(item.all_time_low)}</strong></div>
             </div>
@@ -767,9 +1731,9 @@
 
           <div class="proof-box" data-proof="1">
             ${item.proof_image
-              ? `<img src="${escapeHtml(item.proof_image)}?t=${cacheBust}" alt="Screenshot proof for ${escapeHtml(item.name)}" loading="lazy" />
-                 <span class="proof-tag">🔍 Click to inspect proof</span>`
-              : `<div class="proof-placeholder">No screenshot proof captured yet</div>`}
+              ? `<img src="${escapeHtml(item.proof_image)}?t=${cacheBust}" alt="Verified screenshot proof for ${escapeHtml(item.name)}" loading="lazy" />
+                 <span class="proof-overlay-pill">🔍 Inspect Verified Proof</span>`
+              : `<div class="proof-placeholder">Waiting for screenshot proof capture…</div>`}
           </div>
 
           <div class="chart-wrap">
@@ -778,8 +1742,8 @@
 
           <div class="card-footer">
             <div class="footer-meta">
-              <div class="checked-at">Checked: ${formatPhDate(item.last_checked)}</div>
-              <div class="compare-label">Compare sa 3 apps ↗</div>
+              <span>Verified: ${formatPhDate(item.last_checked)}</span>
+              <span style="font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Compare sa 3 apps ↗</span>
             </div>
             ${item.compare_links
               ? `<div class="compare-row">
@@ -796,10 +1760,10 @@
         }
 
         grid.appendChild(card);
-
-        const canvas = card.querySelector('canvas');
-        renderCardChart(canvas, item);
+        renderCardChart(card.querySelector('canvas'), item);
       }
+
+      observeCards();
     }
 
     async function loadPrices() {
@@ -813,10 +1777,14 @@
         console.error('Failed to load prices.json:', err);
         state.items = [];
       }
+      renderTicker();
       renderStats();
       renderGrid();
     }
 
+    /* ========================================================================
+       EVENTS & BOOTSTRAP
+       ======================================================================== */
     document.getElementById('platformTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.tab-btn');
       if (!btn) return;
@@ -828,6 +1796,11 @@
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
       state.search = e.target.value.trim();
+      renderGrid();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
       renderGrid();
     });
 
@@ -845,6 +1818,10 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
+    initTheme();
+    initHeroCanvas();
+    updatePhSaleRadar();
+    setInterval(updatePhSaleRadar, 1000);
     loadPrices();
   </script>
 </body>
