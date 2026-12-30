@@ -7,6 +7,7 @@
     "track": "node tracker.js",
     "track:headed": "node tracker.js --headed",
     "track:test": "node tracker.js --headed --limit 1",
+    "dry-run": "node .agents/skills/fb-price-drop-poster/scripts/dry-run.js",
     "push": "node push.js",
     "run:all": "node tracker.js && node push.js"
   },

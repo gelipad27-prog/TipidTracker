@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
 const { chromium } = require('playwright');
+const { postPhotoToFacebookPage } = require('./.agents/skills/fb-price-drop-poster/scripts/post-price-drop');
 
 const ROOT_DIR = __dirname;
 const WATCHLIST_PATH = path.join(ROOT_DIR, 'watchlist.json');
@@ -60,6 +61,8 @@ function parseCliArgs(argv) {
     platform: null,
     limit: null,
     noDelay: false,
+    dryRun: false,
+    withVideo: false,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -67,6 +70,8 @@ function parseCliArgs(argv) {
     if (arg === '--headed') args.headed = true;
     else if (arg === '--headless') args.headed = false;
     else if (arg === '--no-delay') args.noDelay = true;
+    else if (arg === '--dry-run') args.dryRun = true;
+    else if (arg === '--with-video') args.withVideo = true;
     else if (arg === '--item' && argv[i + 1]) args.item = argv[++i];
     else if (arg === '--platform' && argv[i + 1]) args.platform = argv[++i].toLowerCase();
     else if (arg === '--limit' && argv[i + 1]) args.limit = Math.max(1, parseInt(argv[++i], 10) || 1);
@@ -486,99 +491,33 @@ function shouldPostFacebookAlert(record, currentPrice, targetPrice) {
   return Date.now() - lastAlertMs >= cooldownMs;
 }
 
-async function postToFacebookPage(item, record, proofFilePath) {
-  const pageId = (process.env.FB_PAGE_ID || '').trim();
-  const accessToken = (process.env.FB_PAGE_ACCESS_TOKEN || '').trim();
-  const graphVersion = (process.env.FB_GRAPH_VERSION || 'v22.0').trim();
-  const linkInComment = String(process.env.FB_LINK_IN_COMMENT || 'false').toLowerCase() === 'true';
-
-  if (!pageId || !accessToken) {
-    logEvent(item.platform, 'info', `Facebook Page not configured — skipping auto-post for ${item.id}.`);
+async function postToFacebookPage(item, record, proofFilePath, options = {}) {
+  const res = await postPhotoToFacebookPage(item, record, proofFilePath, { dryRun: Boolean(options.dryRun) });
+  if (!res.ok) {
+    logEvent(item.platform, 'error', `Facebook Page post failed for ${item.id}: ${res.error}`);
     return false;
   }
-
-  const meta = PLATFORM_META[item.platform] || { label: item.platform, hashtag: '#PHDeals' };
-  const dealUrl = item.affiliate_url || item.url;
-  const siteUrl = (process.env.SITE_URL || '').trim();
-  const atlLine = record.is_all_time_low ? '🏆 ALL-TIME LOW PRICE!\n' : '';
-  const savings = item.target_price - record.current_price;
-  const savingsLine = savings > 0 ? `💸 Below Target By: ${formatPhp(savings)}\n` : '';
-
-  const linkSection = linkInComment
-    ? '👇 Check Deal link nasa FIRST COMMENT!'
-    : `🛒 Check Deal Here:\n${dealUrl}` + (siteUrl ? `\n\n📊 Price History:\n${siteUrl}` : '');
-
-  const caption =
-    `🔥 TipidTracker — PRICE DROP ALERT (${meta.label})\n` +
-    atlLine +
-    `\n${item.name}\n\n` +
-    `💰 Current Price: ${formatPhp(record.current_price)}\n` +
-    `🎯 Target Price: ${formatPhp(item.target_price)}\n` +
-    savingsLine +
-    `📉 All-Time Low: ${formatPhp(record.all_time_low)}\n` +
-    `🕒 Checked: ${formatPhReadable()}\n\n` +
-    `${linkSection}\n\n` +
-    `${meta.hashtag} #TipidTracker #PriceDropPH #BudolFinds`;
-
-  try {
-    const form = new FormData();
-    form.append('caption', caption);
-    form.append('published', 'true');
-    form.append('access_token', accessToken);
-
-    const imgBuffer = fs.readFileSync(proofFilePath);
-    form.append('source', new Blob([imgBuffer], { type: 'image/png' }), `${item.id}.png`);
-
-    const photoEndpoint = `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pageId)}/photos`;
-    const resp = await fetch(photoEndpoint, {
-      method: 'POST',
-      body: form,
-    });
-    const body = await resp.json().catch(() => ({}));
-
-    if (!resp.ok || body.error) {
-      const errMsg = (body.error && body.error.message) || `HTTP ${resp.status}`;
-      logEvent(item.platform, 'error', `Facebook Page photo post failed for ${item.id}: ${errMsg}`);
-      return false;
-    }
-
-    const postId = body.post_id || body.id;
+  if (res.dryRun) {
+    logEvent(item.platform, 'info', `[DRY-RUN] Simulated Facebook Page photo post for ${item.id} (${formatPhp(record.current_price)}).`);
+    return false;
+  }
+  logEvent(
+    item.platform,
+    'info',
+    `Facebook Page photo posted for ${item.id} (${formatPhp(record.current_price)}) — id=${res.id} post_id=${res.post_id}`
+  );
+  if (options.withVideo) {
     logEvent(
       item.platform,
       'info',
-      `Facebook Page photo posted for ${item.id} (${formatPhp(record.current_price)}) — post_id=${postId}`
+      `[--with-video] Opt-in deal-video-maker hook ready for ${item.id} (see .agents/skills/deal-video-maker/SKILL.md).`
     );
-
-    // Optional: drop the affiliate link in the first comment for better FB organic reach
-    if (linkInComment && postId) {
-      const commentMsg =
-        `🛒 Check Deal Here:\n${dealUrl}` + (siteUrl ? `\n\n📊 Price History:\n${siteUrl}` : '');
-      const commentForm = new URLSearchParams({
-        message: commentMsg,
-        access_token: accessToken,
-      });
-      const commentEndpoint = `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(postId)}/comments`;
-      const cResp = await fetch(commentEndpoint, {
-        method: 'POST',
-        body: commentForm,
-      });
-      const cBody = await cResp.json().catch(() => ({}));
-      if (!cResp.ok || cBody.error) {
-        const cErr = (cBody.error && cBody.error.message) || `HTTP ${cResp.status}`;
-        logEvent(item.platform, 'warn', `Facebook first comment failed for ${item.id}: ${cErr}`);
-      } else {
-        logEvent(item.platform, 'info', `Facebook first comment posted for ${item.id} (comment_id=${cBody.id}).`);
-      }
-    }
-
-    return true;
-  } catch (err) {
-    logEvent(item.platform, 'error', `Facebook Page post error for ${item.id}: ${err.message}`);
-    return false;
   }
+  return true;
 }
 
-async function processItem(page, item, existingRecord, isHeaded) {
+async function processItem(page, item, existingRecord, runOpts) {
+  const isHeaded = Boolean(runOpts && runOpts.headed);
   const platform = (item.platform || 'unknown').toLowerCase();
   const checkedAt = getPhTimestampIso();
 
@@ -683,7 +622,7 @@ async function processItem(page, item, existingRecord, isHeaded) {
     );
 
     if (shouldPostFacebookAlert(record, newPrice, record.target_price)) {
-      const posted = await postToFacebookPage(item, record, proofAbsPath);
+      const posted = await postToFacebookPage(item, record, proofAbsPath, runOpts);
       if (posted) {
         record.last_alerted_at = checkedAt;
         record.last_alerted_price = newPrice;
@@ -772,7 +711,7 @@ async function main() {
         await sleep(delay);
       }
 
-      const updatedRecord = await processItem(page, item, recordMap.get(item.id), args.headed);
+      const updatedRecord = await processItem(page, item, recordMap.get(item.id), args);
       recordMap.set(item.id, updatedRecord);
 
       // Atomic write after every item so progress is never lost

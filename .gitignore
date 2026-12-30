@@ -1,10 +1,10 @@
 # Dependencies
 node_modules/
 
-# Secrets & local config
+# Secrets & local config (NEVER commit!)
 .env
 
-# Persistent browser profile (contains cookies/login session — never commit!)
+# Persistent browser profile (contains cookies/login session — NEVER commit!)
 browser-data/
 
 # Local logs & temp files
@@ -12,6 +12,13 @@ logs/
 *.log
 public/data/*.tmp
 public/proofs/*.tmp.png
+
+# Rendered videos from opt-in deal-video-maker (--with-video) — NEVER commit!
+rendered-videos/
+videos/
+*.mp4
+*.mov
+*.webm
 
 # OS files
 .DS_Store
